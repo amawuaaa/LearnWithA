@@ -55,7 +55,7 @@ export default function ProfileDashboard({
                   : "Consulta tus pagos en la sección dedicada."}
               </p>
               <Link
-                href="/pagos"
+                href="/panel/pagos"
                 className="mt-3 inline-block text-sm font-medium text-accent hover:underline"
               >
                 Ir a pagos

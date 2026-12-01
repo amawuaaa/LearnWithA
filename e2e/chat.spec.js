@@ -13,7 +13,7 @@ test.describe("Chat", () => {
 
   test("el estudiante puede enviar un mensaje", async ({ page }) => {
     const texto = `Mensaje E2E ${Date.now()}`;
-    await page.goto("/mensajes");
+    await page.goto("/panel/mensajes");
     await expect(
       page.getByRole("heading", { name: "Conversación con la profesora" }),
     ).toBeVisible();

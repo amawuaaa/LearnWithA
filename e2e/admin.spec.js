@@ -16,12 +16,12 @@ test.describe("Admin", () => {
 
   test("puede iniciar sesión y ver la navegación", async ({ page }) => {
     await expect(page.getByRole("navigation")).toBeVisible();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL("/panel");
   });
 
   test("puede crear y eliminar un anuncio", async ({ page }) => {
     const titulo = `Anuncio E2E ${Date.now()}`;
-    await page.goto("/anuncios");
+    await page.goto("/panel/anuncios");
     await page.getByRole("button", { name: "Nuevo anuncio" }).click();
 
     const modalNuevo = page.getByRole("dialog", { name: "Nuevo anuncio" });
@@ -42,7 +42,7 @@ test.describe("Admin", () => {
   });
 
   test("puede responder en la conversación de un alumno", async ({ page }) => {
-    await page.goto("/mensajes");
+    await page.goto("/panel/mensajes");
     await expect(page.getByRole("heading", { name: "Mensajes" })).toBeVisible();
 
     const campo = page.getByLabel("Escribe un mensaje");

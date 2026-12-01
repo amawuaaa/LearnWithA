@@ -15,49 +15,49 @@ import {
 
 const accesos = [
   {
-    href: "/calendario",
+    href: "/panel/calendario",
     etiqueta: "Calendario",
     descripcion: "Consulta los días de clase",
     Icono: IconCalendario,
   },
   {
-    href: "/anuncios",
+    href: "/panel/anuncios",
     etiqueta: "Anuncios",
     descripcion: "Novedades y avisos de la clase",
     Icono: IconAnuncios,
   },
   {
-    href: "/mensajes",
+    href: "/panel/mensajes",
     etiqueta: "Mensajes",
     descripcion: "Chatea con la profesora",
     Icono: IconMensajes,
   },
   {
-    href: "/tests",
+    href: "/panel/tests",
     etiqueta: "Tests",
     descripcion: "Practica y comprueba tu progreso",
     Icono: IconTests,
   },
   {
-    href: "/vocabulario",
+    href: "/panel/vocabulario",
     etiqueta: "Vocabulario",
     descripcion: "Palabras y verbos para repasar",
     Icono: IconVocabulario,
   },
   {
-    href: "/memoria",
+    href: "/panel/memoria",
     etiqueta: "Memoria",
     descripcion: "Pon a prueba tu memoria",
     Icono: IconMemoria,
   },
   {
-    href: "/pagos",
+    href: "/panel/pagos",
     etiqueta: "Pagos",
     descripcion: "Consulta tus mensualidades",
     Icono: IconPagos,
   },
   {
-    href: "/perfil",
+    href: "/panel/perfil",
     etiqueta: "Mi perfil",
     descripcion: "Tus datos personales",
     Icono: IconPerfil,
@@ -103,7 +103,7 @@ export default function HomeDashboard({
 
       {proximaClase && (
         <Link
-          href="/calendario"
+          href="/panel/calendario"
           className="mb-8 flex items-center justify-between gap-4 rounded-xl bg-accent px-6 py-5 text-white shadow-sm transition hover:bg-accent-hover"
         >
           <div>
@@ -130,7 +130,7 @@ export default function HomeDashboard({
               Últimos anuncios
             </h2>
             <Link
-              href="/anuncios"
+              href="/panel/anuncios"
               className="text-sm font-medium text-accent hover:underline"
             >
               Ver todos
@@ -179,7 +179,7 @@ export default function HomeDashboard({
                     </p>
                   )}
                   <Link
-                    href="/pagos"
+                    href="/panel/pagos"
                     className="mt-3 inline-block text-sm font-medium text-accent hover:underline"
                   >
                     Ver pagos

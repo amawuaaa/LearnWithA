@@ -79,7 +79,7 @@ export default function LoginPage() {
       }
     }
 
-    router.replace("/");
+    router.replace("/panel");
     router.refresh();
   }
 

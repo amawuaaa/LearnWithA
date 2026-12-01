@@ -21,8 +21,8 @@ test.describe("Panel de progreso", () => {
     ).toBeVisible();
     await expect(page.getByRole("link", { name: "Progreso" })).toHaveCount(0);
 
-    await page.goto("/progreso");
-    await expect(page).toHaveURL("/");
+    await page.goto("/panel/progreso");
+    await expect(page).toHaveURL("/panel");
   });
 
   test("la profesora ve el progreso por alumno", async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe("Panel de progreso", () => {
     );
 
     await page.getByRole("link", { name: "Progreso" }).click();
-    await expect(page).toHaveURL("/progreso");
+    await expect(page).toHaveURL("/panel/progreso");
     await expect(
       page.getByRole("heading", { name: "Progreso de los alumnos" }),
     ).toBeVisible();

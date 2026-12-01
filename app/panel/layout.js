@@ -5,6 +5,12 @@ import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
+// El panel es privado: que los buscadores no lo indexen.
+export const metadata = {
+  title: "Panel",
+  robots: { index: false, follow: false },
+};
+
 export default async function DashboardLayout({ children }) {
   const { user, perfil } = await getPerfilActual();
 

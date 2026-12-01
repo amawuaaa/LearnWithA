@@ -61,7 +61,7 @@ export default function VocabularyLessonPlayer({
     <>
       <Link
         className="mb-6 inline-flex text-sm font-medium text-accent hover:underline"
-        href="/vocabulario"
+        href="/panel/vocabulario"
       >
         ← Volver a vocabulario
       </Link>

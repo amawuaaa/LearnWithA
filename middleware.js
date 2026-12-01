@@ -1,9 +1,21 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 
+const RUTAS_PUBLICAS_SIN_SESION = new Set([
+  "/",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/manifest.webmanifest",
+]);
+
 export async function middleware(request) {
   // El registro valida su propio código privado en el servidor.
   if (request.nextUrl.pathname === "/api/registro") {
+    return NextResponse.next({ request });
+  }
+
+  // La landing y los archivos de SEO son públicos y no necesitan sesión.
+  if (RUTAS_PUBLICAS_SIN_SESION.has(request.nextUrl.pathname)) {
     return NextResponse.next({ request });
   }
 
@@ -51,7 +63,7 @@ export async function middleware(request) {
 
   if (user && esLogin) {
     const url = request.nextUrl.clone();
-    url.pathname = "/";
+    url.pathname = "/panel";
     return NextResponse.redirect(url);
   }
 

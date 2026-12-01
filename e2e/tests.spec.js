@@ -12,7 +12,7 @@ test.describe("Tests", () => {
   });
 
   test("el estudiante puede completar un mini-test desbloqueado", async ({ page }) => {
-    await page.goto("/tests");
+    await page.goto("/panel/tests");
     await expect(page.getByRole("heading", { name: "Tests" })).toBeVisible();
 
     const empezar = page.getByRole("button", { name: "Empezar" }).first();

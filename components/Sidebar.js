@@ -18,20 +18,20 @@ import {
 } from "./icons";
 
 const enlaces = [
-  { href: "/", etiqueta: "Inicio", Icono: IconInicio },
-  { href: "/calendario", etiqueta: "Calendario", Icono: IconCalendario },
-  { href: "/anuncios", etiqueta: "Anuncios", Icono: IconAnuncios },
-  { href: "/mensajes", etiqueta: "Mensajes", Icono: IconMensajes },
-  { href: "/tests", etiqueta: "Tests", Icono: IconTests },
-  { href: "/memoria", etiqueta: "Memoria", Icono: IconMemoria },
-  { href: "/vocabulario", etiqueta: "Vocabulario", Icono: IconVocabulario },
+  { href: "/panel", etiqueta: "Inicio", Icono: IconInicio },
+  { href: "/panel/calendario", etiqueta: "Calendario", Icono: IconCalendario },
+  { href: "/panel/anuncios", etiqueta: "Anuncios", Icono: IconAnuncios },
+  { href: "/panel/mensajes", etiqueta: "Mensajes", Icono: IconMensajes },
+  { href: "/panel/tests", etiqueta: "Tests", Icono: IconTests },
+  { href: "/panel/memoria", etiqueta: "Memoria", Icono: IconMemoria },
+  { href: "/panel/vocabulario", etiqueta: "Vocabulario", Icono: IconVocabulario },
   {
-    href: "/progreso",
+    href: "/panel/progreso",
     etiqueta: "Progreso",
     Icono: IconProgreso,
     soloAdmin: true,
   },
-  { href: "/pagos", etiqueta: "Pagos", Icono: IconPagos },
+  { href: "/panel/pagos", etiqueta: "Pagos", Icono: IconPagos },
 ];
 
 // Doble tono corto y suave. Si el navegador bloquea el audio (por ejemplo,
@@ -90,7 +90,7 @@ export default function Sidebar({ perfil, mensajesNoLeidos = 0 }) {
     // En /mensajes el chat ya sincroniza en tiempo real y marca como leído;
     // no hace falta un segundo canal. Al salir, este efecto se vuelve a
     // ejecutar y la consulta inicial resincroniza el contador.
-    if (pathname === "/mensajes") return undefined;
+    if (pathname === "/panel/mensajes") return undefined;
 
     const supabase = createClient();
 
@@ -159,8 +159,8 @@ export default function Sidebar({ perfil, mensajesNoLeidos = 0 }) {
           .filter((enlace) => !enlace.soloAdmin || perfil.rol === "admin")
           .map((enlace) => {
           const activo =
-            enlace.href === "/"
-              ? pathname === "/"
+            enlace.href === "/panel"
+              ? pathname === "/panel"
               : pathname.startsWith(enlace.href);
 
           return (
@@ -182,7 +182,7 @@ export default function Sidebar({ perfil, mensajesNoLeidos = 0 }) {
                 <enlace.Icono className="h-4 w-4" />
               </span>
               <span className="flex-1">{enlace.etiqueta}</span>
-              {enlace.href === "/mensajes" && (
+              {enlace.href === "/panel/mensajes" && (
                 <span aria-live="polite" aria-atomic="true">
                   {noLeidos > 0 && (
                     <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-semibold text-white">
@@ -204,7 +204,7 @@ export default function Sidebar({ perfil, mensajesNoLeidos = 0 }) {
       <div className="border-t border-slate-200 p-4">
         <Link
           className="mb-3 flex items-center gap-3 rounded-lg p-2 hover:bg-slate-100"
-          href="/perfil"
+          href="/panel/perfil"
           onClick={() => setAbierto(false)}
         >
           <Avatar nombre={perfil.nombre} url={perfil.avatar_url} />

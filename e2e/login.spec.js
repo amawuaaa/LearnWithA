@@ -19,6 +19,6 @@ test.describe("Login", () => {
     );
 
     await expect(page.getByRole("navigation")).toBeVisible();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL("/panel");
   });
 });

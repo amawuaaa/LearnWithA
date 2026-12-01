@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 
 export default async function ProgresoPage() {
   const { perfil } = await getPerfilActual();
-  if (perfil.rol !== "admin") redirect("/");
+  if (perfil.rol !== "admin") redirect("/panel");
 
   const supabase = await createClient();
   const [estudiantesResult, testsResult, leccionesResult, memoriaResult] =

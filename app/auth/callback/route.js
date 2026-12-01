@@ -5,7 +5,7 @@ function destinoSeguro(nextParam) {
   if (nextParam?.startsWith("/") && !nextParam.startsWith("//")) {
     return nextParam;
   }
-  return "/";
+  return "/panel";
 }
 
 function crearClienteConCookies(request, destino, responseRef) {

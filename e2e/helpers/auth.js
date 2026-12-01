@@ -3,7 +3,7 @@ export async function iniciarSesion(page, email, password) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Contraseña").fill(password);
   await page.getByRole("button", { name: "Entrar" }).click();
-  await page.waitForURL("/");
+  await page.waitForURL("/panel");
 }
 
 export function requiereCredencialesAlumno() {

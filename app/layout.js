@@ -11,20 +11,23 @@ const siteUrl =
   "http://localhost:3000";
 
 export const metadata = {
-  title: "LearnWithA",
-  description: "Recursos, noticias y tests para la clase.",
+  title: { default: "LearnWithA", template: "%s | LearnWithA" },
+  description:
+    "Clases de inglés y francés con plataforma propia para practicar entre clases.",
   metadataBase: new URL(siteUrl),
   openGraph: {
     title: "LearnWithA",
-    description: "Recursos, noticias y tests para la clase.",
+    description:
+      "Clases de inglés y francés con plataforma propia para practicar entre clases.",
     siteName: "LearnWithA",
-    locale: "es_ES",
+    locale: "es_VE",
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "LearnWithA",
-    description: "Recursos, noticias y tests para la clase.",
+    description:
+      "Clases de inglés y francés con plataforma propia para practicar entre clases.",
   },
 };
 

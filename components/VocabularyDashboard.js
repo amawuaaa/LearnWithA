@@ -165,7 +165,7 @@ export default function VocabularyDashboard({
                 {!bloqueada && (
                   <Link
                     className="mt-4 rounded-lg bg-accent-muted px-4 py-2.5 text-center text-sm font-semibold text-accent hover:bg-teal-100"
-                    href={`/vocabulario/${leccion.id}`}
+                    href={`/panel/vocabulario/${leccion.id}`}
                   >
                     {progreso ? "Repasar lección" : "Abrir lección"}
                   </Link>

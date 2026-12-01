@@ -12,7 +12,7 @@ test.describe("Perfil y calendario (alumno)", () => {
   });
 
   test("perfil renderiza tras la división", async ({ page }) => {
-    await page.goto("/perfil");
+    await page.goto("/panel/perfil");
     await expect(page.getByRole("heading", { name: "Mi perfil" })).toBeVisible();
     await expect(page.getByText("Cambiar foto")).toBeVisible();
     await expect(page.getByRole("button", { name: "Editar nombre" })).toBeVisible();
@@ -27,12 +27,12 @@ test.describe("Perfil y calendario (alumno)", () => {
   });
 
   test("pagos muestra las mensualidades del alumno", async ({ page }) => {
-    await page.goto("/pagos");
+    await page.goto("/panel/pagos");
     await expect(page.getByRole("heading", { name: "Pagos" })).toBeVisible();
   });
 
   test("calendario renderiza y abre el detalle del día", async ({ page }) => {
-    await page.goto("/calendario");
+    await page.goto("/panel/calendario");
     await expect(page.getByRole("heading", { name: "Calendario" })).toBeVisible();
     await expect(page.getByText("Día con clase")).toBeVisible();
     await expect(page.getByRole("button", { name: "Hoy" })).toBeVisible();
