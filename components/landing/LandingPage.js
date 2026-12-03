@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { enlaceWhatsApp } from "@/lib/contacto";
 
@@ -77,19 +78,57 @@ const PROBLEMAS = [
 
 const PILARES = [
   {
-    titulo: "Clases a tu medida",
+    titulo: "Aprende en vivo",
     texto:
-      "Contenido según tu nivel y tu objetivo: trabajo, viaje, estudios o emigrar. Hablas desde la primera clase y te corrijo en el momento.",
+      "Clases individuales por videollamada o en la sede. La mayor parte del tiempo hablas tú, y te corrijo en el momento, no al final.",
+    puntos: [
+      "Temas según tu objetivo: trabajo, viaje, estudios o emigrar",
+      "Corrección de pronunciación y gramática mientras conversas",
+      "Explicaciones en español cuando de verdad hacen falta",
+    ],
   },
   {
-    titulo: "Práctica entre clases",
+    titulo: "Practica entre clases",
     texto:
-      "Tests, vocabulario y juegos en tu propia plataforma, con el material que vimos juntas. Diez minutos al día bastan para no olvidar.",
+      "Después de cada clase, lo que vimos aparece en tu plataforma. Con diez minutos al día lo repasas y llegas a la siguiente clase sin haber olvidado nada.",
+    puntos: [
+      "Vocabulario de tu clase en lecciones cortas",
+      "Juegos de memoria para fijar palabras y expresiones",
+      "Mini-tests para comprobar que lo entendiste",
+    ],
   },
   {
-    titulo: "Progreso que se ve",
+    titulo: "Mide y ajusta",
     texto:
-      "Tu nivel, tus resultados y tus próximas clases siempre a la vista, y un chat directo conmigo para cualquier duda.",
+      "Cada test queda registrado. Veo en qué fallas y preparo la siguiente clase justo sobre eso. Tú ves tu progreso; yo ajusto el plan.",
+    puntos: [
+      "Tu nivel y tus resultados siempre a la vista",
+      "Clases que refuerzan tus puntos débiles, no un libro genérico",
+      "Chat directo conmigo para dudas entre clase y clase",
+    ],
+  },
+];
+
+const SEMANA = [
+  {
+    cuando: "Día de clase",
+    titulo: "Clase en vivo",
+    texto: "Conversas, aprendes algo nuevo y te corrijo.",
+  },
+  {
+    cuando: "Cada día",
+    titulo: "10 minutos de práctica",
+    texto: "Vocabulario y juegos con el material de la clase.",
+  },
+  {
+    cuando: "Antes de la siguiente",
+    titulo: "Mini-test de repaso",
+    texto: "Compruebas lo aprendido en pocos minutos.",
+  },
+  {
+    cuando: "Y vuelta a empezar",
+    titulo: "Clase ajustada a ti",
+    texto: "Reviso tus resultados y preparo la clase sobre lo que más te cuesta.",
   },
 ];
 
@@ -99,8 +138,8 @@ const PASOS = [
     texto: "Cuéntame qué idioma quieres aprender y para qué lo necesitas.",
   },
   {
-    titulo: "Clase de prueba",
-    texto: "Nos conocemos, evaluamos tu nivel y ves cómo son mis clases.",
+    titulo: "Clase gratuita",
+    texto: "Nos conocemos, evaluamos tu nivel y pruebas el método sin pagar nada.",
   },
   {
     titulo: "Tu plan personalizado",
@@ -113,72 +152,71 @@ const PASOS = [
   },
 ];
 
-const PUBLICOS = [
-  {
-    titulo: "Profesionales",
-    texto:
-      "Que quieren acceder a trabajos remotos, entrevistas en inglés o clientes internacionales.",
-  },
-  {
-    titulo: "Quienes van a emigrar o viajar",
-    texto:
-      "Inglés para EE. UU. o Reino Unido, francés para Francia o Canadá. Llega preparado.",
-  },
-  {
-    titulo: "Estudiantes",
-    texto:
-      "Que necesitan un idioma para la universidad, una beca o un examen oficial.",
-  },
-  {
-    titulo: "Quien empieza de cero",
-    texto:
-      "Sin vergüenza y sin prisa: avanzamos a tu ritmo, en español cuando haga falta.",
-  },
-];
-
-const MODALIDADES = [
-  {
-    titulo: "Online",
-    texto:
-      "Por videollamada, desde cualquier ciudad o país. La modalidad que eligen la mayoría de mis alumnos.",
-    icono: (
-      <>
-        <rect x="2" y="4" width="20" height="13" rx="2" />
-        <path d="M8 21h8M12 17v4" />
-      </>
-    ),
-  },
-  {
-    titulo: "Presencial",
-    texto:
-      "En nuestra sede en [CIUDAD], estado Carabobo. Ideal si prefieres el contacto cara a cara.",
-    icono: (
-      <>
-        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </>
-    ),
-  },
-  {
-    titulo: "Inglés y francés",
-    texto:
-      "Todos los niveles, de principiante a avanzado. También preparación para exámenes y para el trabajo.",
-    icono: (
-      <>
-        <path d="M4 5h16M4 12h10M4 19h7" />
-        <path d="M17 15l2 2 4-4" />
-      </>
-    ),
-  },
-];
-
 const FUNCIONES_PLATAFORMA = [
-  ["Tests", "de evaluación por nivel"],
-  ["Vocabulario", "con lecciones"],
-  ["Juegos", "de memoria para repasar"],
-  ["Calendario", "de tus clases"],
-  ["Chat", "directo con tu profesora"],
-  ["Progreso", "visible en todo momento"],
+  {
+    titulo: "Tests por nivel",
+    texto: "Mini-tests de evaluación que te dicen al instante qué dominas y qué no.",
+    icono: (
+      <>
+        <path d="M9 11l3 3 8-8" />
+        <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+      </>
+    ),
+  },
+  {
+    titulo: "Vocabulario",
+    texto: "Lecciones cortas con las palabras y expresiones de tus clases.",
+    icono: (
+      <>
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" />
+        <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />
+      </>
+    ),
+  },
+  {
+    titulo: "Juegos de memoria",
+    texto: "Repasar se siente como jugar, y lo aprendido se queda.",
+    icono: (
+      <>
+        <rect x="3" y="3" width="8" height="8" rx="2" />
+        <rect x="13" y="3" width="8" height="8" rx="2" />
+        <rect x="3" y="13" width="8" height="8" rx="2" />
+        <rect x="13" y="13" width="8" height="8" rx="2" />
+      </>
+    ),
+  },
+  {
+    titulo: "Calendario",
+    texto: "Tus próximas clases siempre a mano, sin perderte ninguna.",
+    icono: (
+      <>
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <path d="M16 2v4M8 2v4M3 10h18" />
+      </>
+    ),
+  },
+  {
+    titulo: "Mensajes",
+    texto: "Chat directo con tu profesora para dudas entre clase y clase.",
+    icono: <path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z" />,
+  },
+  {
+    titulo: "Tu progreso",
+    texto: "Ves cómo avanzas semana a semana, con datos y no con sensaciones.",
+    icono: (
+      <>
+        <path d="M3 3v18h18" />
+        <path d="M7 15l4-4 3 3 5-6" />
+      </>
+    ),
+  },
+];
+
+// Reseñas de la portada: sustituir por reseñas reales de alumnos.
+const RESENAS = [
+  { texto: "[Reseña corta de un alumno real]", nombre: "[Nombre]", idioma: "inglés" },
+  { texto: "[Reseña corta de un alumno real]", nombre: "[Nombre]", idioma: "francés" },
+  { texto: "[Reseña corta de un alumno real]", nombre: "[Nombre]", idioma: "inglés" },
 ];
 
 // Valores: "si" | "no" | texto libre (resultado parcial).
@@ -237,6 +275,11 @@ const PLANES = [
 
 export const PREGUNTAS_FRECUENTES = [
   {
+    pregunta: "¿La primera clase es gratis?",
+    respuesta:
+      "Sí. Sirve para conocernos, evaluar tu nivel y que pruebes el método. Si después quieres seguir, eliges el plan que mejor te encaje; si no, no pasa nada.",
+  },
+  {
     pregunta: "Nunca he estudiado el idioma, ¿puedo empezar?",
     respuesta:
       "Claro. Empezamos desde cero, con explicaciones en español cuando haga falta, y vamos subiendo el nivel a tu ritmo.",
@@ -249,7 +292,7 @@ export const PREGUNTAS_FRECUENTES = [
   {
     pregunta: "¿En cuánto tiempo voy a notar avances?",
     respuesta:
-      "Depende de tu punto de partida y de cuánto practiques. En la clase de prueba definimos un objetivo concreto y en la plataforma ves tu progreso semana a semana.",
+      "Depende de tu punto de partida y de cuánto practiques. En la clase gratuita definimos un objetivo concreto y en la plataforma ves tu progreso semana a semana.",
   },
   {
     pregunta: "¿Cómo son las clases online?",
@@ -373,20 +416,20 @@ export default function LandingPage() {
             aria-label="Principal"
             className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px] font-medium"
           >
-            <a href="#metodo" className="hidden text-slate-600 hover:text-slate-900 lg:inline">
-              Método
-            </a>
             <a href="#sobre-mi" className="hidden text-slate-600 hover:text-slate-900 lg:inline">
               Sobre mí
             </a>
-            <a href="#clases" className="hidden text-slate-600 hover:text-slate-900 lg:inline">
-              Clases
+            <a href="#metodo" className="hidden text-slate-600 hover:text-slate-900 lg:inline">
+              Método
             </a>
-            <a href="#precios" className="hidden text-slate-600 hover:text-slate-900 md:inline">
-              Precios
+            <a href="#plataforma" className="hidden text-slate-600 hover:text-slate-900 lg:inline">
+              Plataforma
             </a>
             <a href="#faq" className="hidden text-slate-600 hover:text-slate-900 lg:inline">
               Preguntas
+            </a>
+            <a href="#precios" className="hidden text-slate-600 hover:text-slate-900 md:inline">
+              Precios
             </a>
             <Link href="/panel" className="font-semibold text-teal-700 hover:underline">
               Ya soy alumno →
@@ -428,7 +471,7 @@ export default function LandingPage() {
             ))}
           </div>
 
-          <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 pb-28 pt-24 text-center sm:pt-32">
+          <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 pb-24 pt-24 text-center sm:pt-28">
             <h1 className="mb-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl">
               Domina el inglés y el francés con clases a tu medida y tu propia{" "}
               <span className="bg-[linear-gradient(transparent_58%,#fcd34d_58%,#fcd34d_92%,transparent_92%)] px-1">
@@ -442,21 +485,80 @@ export default function LandingPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href={WHATSAPP} className={BOTON_PRIMARIO}>
-                Reserva tu clase de prueba
+                Agenda tu clase gratuita
               </a>
               <a href="#precios" className={BOTON_SECUNDARIO}>
                 Ver planes y precios
               </a>
             </div>
-            <p className="mt-7 text-[15px] text-slate-600">
-              <b className="text-slate-900">[X] alumnos</b> ya aprenden con Andrea ·
-              Inglés y francés · Todos los niveles
-            </p>
+            <div className="mt-10 w-full max-w-4xl">
+              <p className="mb-4 text-[15px] text-slate-600">
+                <b className="text-slate-900">[X] alumnos</b> ya aprenden con Andrea. Esto
+                opinan algunos:
+              </p>
+              <div className="grid gap-3.5 text-left sm:grid-cols-3">
+                {RESENAS.map((r, i) => (
+                  <figure
+                    key={i}
+                    className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)]"
+                  >
+                    <div className="tracking-[2px] text-amber-500" aria-label="5 de 5 estrellas">
+                      ★★★★★
+                    </div>
+                    <blockquote className="mb-3 mt-2 text-sm leading-relaxed text-slate-700">
+                      “{r.texto}”
+                    </blockquote>
+                    <figcaption className="flex items-center gap-2.5 text-[13px]">
+                      <span className="h-8 w-8 rounded-full bg-slate-200" />
+                      <span>
+                        <b className="block text-slate-900">{r.nombre}</b>
+                        <span className="text-slate-500">Alumno de {r.idioma}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SOBRE MÍ */}
+        <section id="sobre-mi" className="bg-white">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-6 py-24">
+            <div className="min-w-0 flex-[1_1_320px]">
+              <Image
+                src="/andrea-molina.jpg"
+                alt="Andrea Molina, profesora de inglés y francés de LearnWithA"
+                width={900}
+                height={1200}
+                sizes="(min-width: 1024px) 420px, 100vw"
+                className="aspect-[3/4] w-full rounded-3xl object-cover object-[center_20%] shadow-[0_24px_60px_rgba(15,23,42,0.14)]"
+              />
+            </div>
+            <div className="min-w-0 flex-[1.4_1_480px]">
+              <Etiqueta>Tu profesora</Etiqueta>
+              <Titulo className="mb-5">Hola, soy Andrea Molina</Titulo>
+              <div className="flex flex-col gap-4 text-lg leading-relaxed text-slate-600">
+                <p>
+                  Tengo certificación C2 en inglés y en francés, y actualmente curso el
+                  diplomado en Enseñanza del Inglés de la Universidad de Carabobo. Mi
+                  formación en mercadeo me ayuda a preparar a profesionales que necesitan el
+                  idioma para su trabajo.
+                </p>
+                <p>
+                  [BIOGRAFÍA COMPLETA: por qué empezaste a enseñar, cómo son tus clases y
+                  qué te hace distinta.]
+                </p>
+              </div>
+              <a href={WHATSAPP} className={`${BOTON_PRIMARIO} mt-7`}>
+                Agenda tu clase gratuita conmigo
+              </a>
+            </div>
           </div>
         </section>
 
         {/* PROBLEMA */}
-        <section className="bg-white">
+        <section>
           <div className="mx-auto max-w-6xl px-6 py-24">
             <Etiqueta centrada>¿Te suena familiar?</Etiqueta>
             <Titulo centrado className="mb-12">
@@ -464,7 +566,7 @@ export default function LandingPage() {
             </Titulo>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {PROBLEMAS.map((p) => (
-                <div key={p.titulo} className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
+                <div key={p.titulo} className="rounded-2xl border border-slate-200 bg-white p-7">
                   <Icono color="#b45309">{p.icono}</Icono>
                   <h3 className="mb-2 mt-3.5 text-lg font-bold">{p.titulo}</h3>
                   <p className="text-[15px] leading-relaxed text-slate-600">{p.texto}</p>
@@ -476,26 +578,61 @@ export default function LandingPage() {
 
         {/* MÉTODO */}
         <section id="metodo" className="bg-teal-700 text-white">
-          <div className="mx-auto max-w-6xl px-6 py-24">
+          <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
             <Etiqueta centrada clara>
               El método LearnWithA
             </Etiqueta>
-            <Titulo centrado className="mb-4">
-              Clases en vivo + práctica diaria + seguimiento real
+            <Titulo centrado className="mb-5 max-w-4xl">
+              Aprendes en clase, lo fijas practicando y avanzas porque cada clase se ajusta a
+              ti
             </Titulo>
-            <p className="mx-auto mb-12 max-w-2xl text-center text-lg leading-relaxed text-teal-100">
-              Lo mejor de una profesora particular y lo mejor de una app, en un solo lugar.
+            <p className="mx-auto mb-14 max-w-3xl text-center text-lg leading-relaxed text-teal-100">
+              Un idioma no se aprende en una hora a la semana. Se aprende con tres cosas a la
+              vez: alguien que te corrija, práctica frecuente y un plan que cambie según tus
+              errores. El método LearnWithA une las tres en un ciclo que se repite cada semana.
             </p>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="flex flex-col gap-5">
               {PILARES.map((p, i) => (
-                <div key={p.titulo} className="rounded-2xl border border-white/20 bg-white/10 p-8">
-                  <div className="text-5xl font-extrabold leading-none text-amber-300">
-                    {String(i + 1).padStart(2, "0")}
+                <div
+                  key={p.titulo}
+                  className="flex flex-wrap gap-x-12 gap-y-7 rounded-3xl border border-white/20 bg-white/10 p-8 sm:p-9"
+                >
+                  <div className="min-w-0 flex-[1_1_320px]">
+                    <div className="text-6xl font-extrabold leading-none text-amber-300">
+                      {String(i + 1).padStart(2, "0")}
+                    </div>
+                    <h3 className="mb-2.5 mt-3.5 text-2xl font-extrabold">{p.titulo}</h3>
+                    <p className="text-[17px] leading-relaxed text-teal-100">{p.texto}</p>
                   </div>
-                  <h3 className="mb-2 mt-4 text-xl font-bold">{p.titulo}</h3>
-                  <p className="leading-relaxed text-teal-100">{p.texto}</p>
+                  <ul className="flex min-w-0 flex-[1_1_360px] flex-col gap-3.5 leading-relaxed">
+                    {p.puntos.map((punto) => (
+                      <li key={punto} className="flex gap-3">
+                        <span aria-hidden="true" className="font-extrabold text-amber-300">
+                          ✓
+                        </span>
+                        <span>{punto}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-14 rounded-3xl bg-white p-8 text-slate-800 sm:p-9">
+              <h3 className="mb-7 text-center text-2xl font-extrabold">
+                Así es una semana con LearnWithA
+              </h3>
+              <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {SEMANA.map((paso) => (
+                  <li key={paso.titulo} className="rounded-2xl bg-teal-50 p-5">
+                    <div className="text-[13px] font-bold uppercase tracking-[0.06em] text-amber-700">
+                      {paso.cuando}
+                    </div>
+                    <div className="mt-1.5 text-[17px] font-bold">{paso.titulo}</div>
+                    <div className="mt-1 text-sm leading-normal text-slate-600">{paso.texto}</div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
@@ -521,103 +658,69 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* PARA QUIÉN */}
-        <section className="bg-white">
-          <div className="mx-auto max-w-6xl px-6 py-24">
-            <Etiqueta>¿Para quién es?</Etiqueta>
-            <Titulo className="mb-10 max-w-3xl">
-              Para quien necesita el idioma de verdad, no solo para pasar un examen
-            </Titulo>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {PUBLICOS.map((p) => (
-                <div key={p.titulo} className="rounded-2xl border border-amber-200 bg-amber-50 p-7">
-                  <h3 className="mb-2 text-lg font-bold">{p.titulo}</h3>
-                  <p className="text-[15px] leading-relaxed text-slate-600">{p.texto}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CLASES */}
-        <section id="clases">
-          <div className="mx-auto max-w-6xl px-6 py-24">
-            <Etiqueta>Clases</Etiqueta>
-            <Titulo className="mb-10">Elige cómo quieres aprender</Titulo>
-            <div className="grid gap-6 md:grid-cols-3">
-              {MODALIDADES.map((m) => (
-                <div key={m.titulo} className="rounded-2xl border border-slate-200 bg-white p-8">
-                  <Icono color="#0d9488" size={32}>
-                    {m.icono}
-                  </Icono>
-                  <h3 className="mb-2 mt-4 text-xl font-bold">{m.titulo}</h3>
-                  <p className="leading-relaxed text-slate-600">{m.texto}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* PLATAFORMA */}
         <section id="plataforma" className="bg-white">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-6 py-24">
-            <div className="min-w-0 flex-[1_1_420px]">
-              <Etiqueta>Plataforma propia</Etiqueta>
-              <Titulo className="mb-4">Tus clases no terminan cuando se corta la llamada</Titulo>
-              <p className="mb-7 text-lg leading-relaxed text-slate-600">
-                Cada alumno tiene acceso a LearnWithA, una plataforma hecha a medida para
-                practicar y seguir su progreso.
-              </p>
-              <ul className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-                {FUNCIONES_PLATAFORMA.map(([nombre, detalle]) => (
-                  <li key={nombre} className="flex gap-2.5">
-                    <span aria-hidden="true" className="font-extrabold text-amber-600">
-                      ✓
-                    </span>
-                    <span>
-                      <b>{nombre}</b> {detalle}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="min-w-0 flex-[1_1_440px]" aria-hidden="true">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.10)]">
-                <div className="flex gap-1.5 border-b border-slate-200 bg-slate-50 px-4 py-3">
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+          <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
+            <Titulo centrado className="mb-4">
+              Acerca de la plataforma
+            </Titulo>
+            <p className="mx-auto mb-12 max-w-2xl text-center text-lg leading-relaxed text-slate-600">
+              Cada alumno entra con su propio usuario a LearnWithA. Ahí encuentra todo lo que
+              necesita para practicar entre clases, desde el móvil o el ordenador.
+            </p>
+
+            <div
+              aria-hidden="true"
+              className="mx-auto mb-14 max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
+            >
+              <div className="flex gap-1.5 border-b border-slate-200 bg-slate-50 px-4 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+              </div>
+              <div className="flex">
+                <div className="hidden w-40 flex-col gap-3 bg-teal-700 px-4 py-5 text-sm text-teal-100 sm:flex">
+                  <b className="text-white">Inicio</b>
+                  <span>Calendario</span>
+                  <span>Mensajes</span>
+                  <span>Tests</span>
+                  <span>Memoria</span>
+                  <span>Vocabulario</span>
                 </div>
-                <div className="flex">
-                  <div className="flex w-28 flex-col gap-2.5 bg-teal-700 px-3 py-4 text-xs text-teal-100">
-                    <b className="text-white">Inicio</b>
-                    <span>Tests</span>
-                    <span>Vocabulario</span>
-                    <span>Memoria</span>
-                    <span>Calendario</span>
-                    <span>Mensajes</span>
-                  </div>
-                  <div className="flex flex-1 flex-col gap-3 p-5">
-                    <div className="text-[15px] font-bold">Hola, María</div>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div className="rounded-xl bg-teal-100 p-3">
-                        <div className="text-[11px] text-teal-800">Próxima clase</div>
-                        <div className="text-sm font-bold">Martes · 6:00 pm</div>
-                      </div>
-                      <div className="rounded-xl bg-slate-100 p-3">
-                        <div className="text-[11px] text-slate-600">Nivel</div>
-                        <div className="text-sm font-bold">B1</div>
-                      </div>
+                <div className="flex min-w-0 flex-1 flex-col gap-4 p-5 sm:p-7">
+                  <div className="text-xl font-extrabold">Hola, María</div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="rounded-2xl bg-teal-100 p-3.5">
+                      <div className="text-xs text-teal-800">Próxima clase</div>
+                      <div className="font-bold">Martes · 6:00 pm</div>
                     </div>
-                    <div className="rounded-xl bg-slate-100 p-3">
-                      <div className="mb-2 text-[11px] text-slate-600">Tests completados</div>
-                      <div className="h-2 rounded-full bg-slate-200">
-                        <div className="h-2 w-[68%] rounded-full bg-accent" />
-                      </div>
+                    <div className="rounded-2xl bg-slate-100 p-3.5">
+                      <div className="text-xs text-slate-600">Nivel</div>
+                      <div className="font-bold">B1</div>
+                    </div>
+                    <div className="rounded-2xl bg-slate-100 p-3.5">
+                      <div className="text-xs text-slate-600">Mensajes nuevos</div>
+                      <div className="font-bold">2</div>
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-slate-100 p-3.5">
+                    <div className="mb-2 text-xs text-slate-600">Tests completados esta semana</div>
+                    <div className="h-2.5 rounded-full bg-slate-200">
+                      <div className="h-2.5 w-[68%] rounded-full bg-accent" />
                     </div>
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {FUNCIONES_PLATAFORMA.map((f) => (
+                <div key={f.titulo} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                  <Icono color="#b45309">{f.icono}</Icono>
+                  <h3 className="mb-1.5 mt-3 text-lg font-bold">{f.titulo}</h3>
+                  <p className="text-[15px] leading-relaxed text-slate-600">{f.texto}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -691,32 +794,31 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SOBRE MÍ */}
-        <section id="sobre-mi">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-6 py-24">
-            <div className="min-w-0 flex-[1_1_320px]">
-              <div className="flex aspect-[4/5] items-center justify-center rounded-3xl bg-slate-200 font-medium text-slate-500">
-                [FOTO DE ANDREA]
-              </div>
-            </div>
-            <div className="min-w-0 flex-[1.4_1_480px]">
-              <Etiqueta>Tu profesora</Etiqueta>
-              <Titulo className="mb-5">Hola, soy Andrea Molina</Titulo>
-              <div className="flex flex-col gap-4 text-lg leading-relaxed text-slate-600">
-                <p>
-                  Tengo certificación C2 en inglés y en francés, y actualmente curso el
-                  diplomado en Enseñanza del Inglés de la Universidad de Carabobo. Mi
-                  formación en mercadeo me ayuda a preparar a profesionales que necesitan el
-                  idioma para su trabajo.
-                </p>
-                <p>
-                  [BIOGRAFÍA COMPLETA: por qué empezaste a enseñar, cómo son tus clases y
-                  qué te hace distinta.]
-                </p>
-              </div>
-              <a href={WHATSAPP} className={`${BOTON_PRIMARIO} mt-7`}>
-                Agenda tu clase de prueba conmigo
-              </a>
+        {/* FAQ */}
+        <section id="faq">
+          <div className="mx-auto max-w-3xl px-6 py-24">
+            <Etiqueta centrada>Preguntas frecuentes</Etiqueta>
+            <Titulo centrado className="mb-10">
+              Resolvemos tus dudas
+            </Titulo>
+            <div className="flex flex-col gap-3">
+              {PREGUNTAS_FRECUENTES.map((p) => (
+                <details
+                  key={p.pregunta}
+                  className="faq group rounded-2xl border border-slate-200 bg-white px-6 py-5"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold">
+                    {p.pregunta}
+                    <span
+                      aria-hidden="true"
+                      className="text-xl text-teal-700 transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-slate-600">{p.respuesta}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -771,57 +873,22 @@ export default function LandingPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <div className="flex items-start gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-7 py-6">
-                <Icono color="#b45309" className="shrink-0">
-                  <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
-                  <path d="M9 12l2 2 4-4" />
-                </Icono>
-                <div>
-                  <b className="mb-1 block">Empieza sin riesgo</b>
-                  <span className="text-[15px] leading-relaxed text-slate-600">
-                    Tu primera clase es de prueba: si no te convence, no te comprometes a
-                    nada. [CONFIRMAR CONDICIONES]
-                  </span>
-                </div>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-6 rounded-3xl border-2 border-amber-300 bg-amber-50 px-8 py-9 sm:px-10">
+              <div className="min-w-0 flex-[1_1_420px]">
+                <p className="mb-1.5 text-sm font-bold uppercase tracking-[0.08em] text-amber-700">
+                  ¿Todavía no te decides?
+                </p>
+                <h3 className="mb-2 text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl">
+                  Tu primera clase es gratuita: conoce el método antes de decidir
+                </h3>
+                <p className="leading-relaxed text-slate-600">
+                  Evaluamos tu nivel, te explico cómo trabajaríamos según tu objetivo y decides
+                  después. Sin pagar nada y sin compromiso.
+                </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-7 py-6">
-                <b className="mb-2 block">Formas de pago</b>
-                <span className="text-[15px] leading-loose text-slate-600">
-                  Pago Móvil · Zelle · Transferencia · C2P · Débito Inmediato
-                  <br />
-                  Precios en USD, pagas en bolívares a tasa BCV si lo prefieres.
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq">
-          <div className="mx-auto max-w-3xl px-6 py-24">
-            <Etiqueta centrada>Preguntas frecuentes</Etiqueta>
-            <Titulo centrado className="mb-10">
-              Resolvemos tus dudas
-            </Titulo>
-            <div className="flex flex-col gap-3">
-              {PREGUNTAS_FRECUENTES.map((p) => (
-                <details
-                  key={p.pregunta}
-                  className="faq group rounded-2xl border border-slate-200 bg-white px-6 py-5"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold">
-                    {p.pregunta}
-                    <span
-                      aria-hidden="true"
-                      className="text-xl text-teal-700 transition-transform group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 leading-relaxed text-slate-600">{p.respuesta}</p>
-                </details>
-              ))}
+              <a href={WHATSAPP} className={`${BOTON_PRIMARIO} whitespace-nowrap`}>
+                Quiero mi clase gratis
+              </a>
             </div>
           </div>
         </section>
@@ -833,7 +900,7 @@ export default function LandingPage() {
               Deja de posponerlo. Tu próximo idioma empieza con un mensaje.
             </h2>
             <p className="max-w-2xl text-lg leading-relaxed text-teal-100">
-              Escríbeme, cuéntame tu objetivo y agendamos tu clase de prueba. Sin
+              Escríbeme, cuéntame tu objetivo y agendamos tu primera clase gratuita. Sin
               compromiso.
             </p>
             <a
@@ -843,10 +910,6 @@ export default function LandingPage() {
               <IconoWhatsApp color="#0f766e" />
               Escríbeme por WhatsApp
             </a>
-            <p className="text-sm text-teal-200">
-              Cupos limitados para dar atención personalizada · [INSTAGRAM] · [DIRECCIÓN
-              DE LA SEDE]
-            </p>
           </div>
         </section>
       </main>
@@ -854,8 +917,8 @@ export default function LandingPage() {
       <footer className="bg-slate-900 text-slate-400">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm">
           <span>
-            © {new Date().getFullYear()} LearnWithA · Clases de inglés y francés online y
-            en Carabobo, Venezuela
+            © {new Date().getFullYear()} LearnWithA · Academia de idiomas en Carabobo,
+            Venezuela
           </span>
           <span className="flex gap-5">
             <Link href="/panel" className="text-slate-300 hover:text-white">

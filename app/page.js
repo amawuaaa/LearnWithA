@@ -7,7 +7,7 @@ const siteUrl =
 
 const TITULO = "Clases de inglés y francés online y en Carabobo | LearnWithA";
 const DESCRIPCION =
-  "Clases particulares de inglés y francés con Andrea Molina, profesora certificada C2. Online o presenciales en Carabobo, Venezuela, con plataforma propia para practicar entre clases.";
+  "Clases de inglés y francés online o en Carabobo con Andrea Molina, profesora C2. Practica entre clases en tu plataforma. ¡Tu primera clase es gratis!";
 
 export const metadata = {
   title: { absolute: TITULO },
