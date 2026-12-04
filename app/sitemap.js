@@ -1,7 +1,6 @@
-import { SITE_URL_PRODUCCION } from "@/lib/siteUrl";
+import { getPublicSiteUrl } from "@/lib/siteUrl";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || SITE_URL_PRODUCCION;
+const siteUrl = getPublicSiteUrl();
 
 // Solo las páginas públicas: el panel de alumnos queda fuera del índice.
 export default function sitemap() {

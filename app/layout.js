@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import { getPublicSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const inter = Inter({
@@ -6,9 +7,9 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "http://localhost:3000";
+// URL canónica del sitio: nunca localhost, para que canonical, og:url,
+// sitemap y robots apunten siempre a la web pública.
+const siteUrl = getPublicSiteUrl();
 
 export const metadata = {
   title: { default: "LearnWithA", template: "%s | LearnWithA" },
