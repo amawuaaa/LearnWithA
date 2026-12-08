@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { enlaceWhatsApp } from "@/lib/contacto";
 
@@ -524,36 +523,25 @@ export default function LandingPage() {
 
         {/* SOBRE MÍ */}
         <section id="sobre-mi" className="bg-white">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-6 py-24">
-            <div className="min-w-0 flex-[1_1_320px]">
-              <Image
-                src="/andrea-molina.jpg"
-                alt="Andrea Molina, profesora de inglés y francés de LearnWithA"
-                width={900}
-                height={1200}
-                sizes="(min-width: 1024px) 420px, 100vw"
-                className="aspect-[3/4] w-full rounded-3xl object-cover object-[center_20%] shadow-[0_24px_60px_rgba(15,23,42,0.14)]"
-              />
+          {/* Foto retirada hasta que Andrea apruebe su uso (antes: public/andrea-molina.jpg). */}
+          <div className="mx-auto max-w-3xl px-6 py-24">
+            <Etiqueta>Tu profesora</Etiqueta>
+            <Titulo className="mb-5">Hola, soy Andrea Molina</Titulo>
+            <div className="flex flex-col gap-4 text-lg leading-relaxed text-slate-600">
+              <p>
+                Tengo certificación C2 en inglés y en francés, y actualmente curso el
+                diplomado en Enseñanza del Inglés de la Universidad de Carabobo. Mi
+                formación en mercadeo me ayuda a preparar a profesionales que necesitan el
+                idioma para su trabajo.
+              </p>
+              <p>
+                [BIOGRAFÍA COMPLETA: por qué empezaste a enseñar, cómo son tus clases y
+                qué te hace distinta.]
+              </p>
             </div>
-            <div className="min-w-0 flex-[1.4_1_480px]">
-              <Etiqueta>Tu profesora</Etiqueta>
-              <Titulo className="mb-5">Hola, soy Andrea Molina</Titulo>
-              <div className="flex flex-col gap-4 text-lg leading-relaxed text-slate-600">
-                <p>
-                  Tengo certificación C2 en inglés y en francés, y actualmente curso el
-                  diplomado en Enseñanza del Inglés de la Universidad de Carabobo. Mi
-                  formación en mercadeo me ayuda a preparar a profesionales que necesitan el
-                  idioma para su trabajo.
-                </p>
-                <p>
-                  [BIOGRAFÍA COMPLETA: por qué empezaste a enseñar, cómo son tus clases y
-                  qué te hace distinta.]
-                </p>
-              </div>
-              <a href={WHATSAPP} className={`${BOTON_PRIMARIO} mt-7`}>
-                Agenda tu clase gratuita conmigo
-              </a>
-            </div>
+            <a href={WHATSAPP} className={`${BOTON_PRIMARIO} mt-7`}>
+              Agenda tu clase gratuita conmigo
+            </a>
           </div>
         </section>
 
