@@ -12,23 +12,23 @@ const inter = Inter({
 const siteUrl = getPublicSiteUrl();
 
 export const metadata = {
-  title: { default: "LearnWithA", template: "%s | LearnWithA" },
+  title: { default: "Out Loud", template: "%s | Out Loud" },
   description:
-    "Clases de inglés y francés con plataforma propia para practicar entre clases.",
+    "Out Loud: academia de inglés y francés en San Diego, Carabobo, y online.",
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: "LearnWithA",
+    title: "Out Loud",
     description:
-      "Clases de inglés y francés con plataforma propia para practicar entre clases.",
-    siteName: "LearnWithA",
+      "Out Loud: academia de inglés y francés en San Diego, Carabobo, y online.",
+    siteName: "Out Loud",
     locale: "es_VE",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "LearnWithA",
+    title: "Out Loud",
     description:
-      "Clases de inglés y francés con plataforma propia para practicar entre clases.",
+      "Out Loud: academia de inglés y francés en San Diego, Carabobo, y online.",
   },
 };
 

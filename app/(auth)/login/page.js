@@ -88,7 +88,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-md p-8">
         <div className="mb-8">
           <p className="mb-2 text-lg font-semibold tracking-tight text-slate-900">
-            Learn<span className="text-accent">WithA</span>
+            Out<span className="text-accent"> Loud</span>
           </p>
           <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
             {esRegistro ? "Crear una cuenta" : "Iniciar sesión"}

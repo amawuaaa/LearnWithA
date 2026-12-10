@@ -1,12 +1,12 @@
-import LandingPage, { PREGUNTAS_FRECUENTES } from "@/components/landing/LandingPage";
+import LandingPage, { PREGUNTAS_FRECUENTES, SEDE } from "@/components/landing/LandingPage";
 import { WHATSAPP_NUMERO } from "@/lib/contacto";
 import { getPublicSiteUrl } from "@/lib/siteUrl";
 
 const siteUrl = getPublicSiteUrl();
 
-const TITULO = "Clases de inglés y francés online y en Carabobo | LearnWithA";
+const TITULO = "Clases de inglés y francés en Carabobo y online | Out Loud";
 const DESCRIPCION =
-  "Clases de inglés y francés online o en Carabobo con Andrea Molina, profesora C2. Practica entre clases en tu plataforma. ¡Tu primera clase es gratis!";
+  "Out Loud: clases de inglés y francés para todas las edades, online o en San Diego, Carabobo. Grupos de máximo 6 o clases personalizadas.";
 
 export const metadata = {
   title: { absolute: TITULO },
@@ -15,16 +15,17 @@ export const metadata = {
   keywords: [
     "clases de inglés",
     "clases de francés",
-    "clases de inglés online",
+    "clases de inglés en San Diego Carabobo",
     "clases de inglés en Carabobo",
-    "profesora de inglés Venezuela",
-    "profesora de francés online",
+    "academia de idiomas Carabobo",
+    "clases de inglés online",
+    "clases de inglés para niños",
   ],
   openGraph: {
     title: TITULO,
     description: DESCRIPCION,
     url: "/",
-    siteName: "LearnWithA",
+    siteName: "Out Loud",
     locale: "es_VE",
     type: "website",
   },
@@ -36,19 +37,24 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-// Datos estructurados para Google: la academia y sus preguntas frecuentes.
-// Las respuestas aún pendientes ([CORCHETES]) no se publican aquí.
+// Datos estructurados para Google: la academia (con su sede) y sus preguntas frecuentes.
 function datosEstructurados() {
   const academia = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    name: "LearnWithA",
+    name: "Out Loud",
+    alternateName: "Out Loud Academy",
+    slogan: "Tu voz en otro idioma",
     url: siteUrl,
+    image: `${siteUrl}/andrea-molina.jpg`,
     description: DESCRIPCION,
-    areaServed: ["Carabobo, Venezuela", "Online"],
+    foundingDate: "2019-09",
+    areaServed: ["San Diego, Carabobo", "Carabobo, Venezuela", "Online"],
     address: {
       "@type": "PostalAddress",
-      addressRegion: "Carabobo",
+      streetAddress: SEDE.nombre,
+      addressLocality: SEDE.localidad,
+      addressRegion: SEDE.region,
       addressCountry: "VE",
     },
     founder: { "@type": "Person", name: "Andrea Molina" },
@@ -59,13 +65,11 @@ function datosEstructurados() {
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: PREGUNTAS_FRECUENTES.filter((p) => !p.respuesta.includes("[")).map(
-      (p) => ({
-        "@type": "Question",
-        name: p.pregunta,
-        acceptedAnswer: { "@type": "Answer", text: p.respuesta },
-      }),
-    ),
+    mainEntity: PREGUNTAS_FRECUENTES.map((p) => ({
+      "@type": "Question",
+      name: p.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: p.respuesta },
+    })),
   };
 
   return [academia, faq];

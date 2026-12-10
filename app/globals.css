@@ -17,6 +17,19 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-inter);
+
+  /* Marca Out Loud (landing) */
+  --color-ol-navy: #2c3070;
+  --color-ol-noche: #1a1c4a;
+  --color-ol-vino: #6c242c;
+  --color-ol-vino-oscuro: #4a161c;
+  --color-ol-crema: #fcf8d4;
+  --color-ol-gris: #f4f3ef;
+  --color-ol-borde: #e8e5da;
+  --color-ol-texto: #24263f;
+  --color-ol-texto-2: #55566b;
+  --color-ol-suave: #cfd1e8;
+  --color-ol-carbon: #15162e;
 }
 
 html {
@@ -63,16 +76,24 @@ body {
 }
 .btn-anim:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28);
+  box-shadow: 0 10px 24px rgba(26, 28, 74, 0.28);
 }
 .btn-anim:active {
   transform: scale(0.95);
-  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+  box-shadow: 0 2px 6px rgba(26, 28, 74, 0.25);
   transition-duration: 0.06s;
 }
 .btn-anim:focus-visible {
-  outline: 3px solid var(--accent-soft);
+  outline: 3px solid #fcf8d4;
   outline-offset: 3px;
+}
+
+/* Tipografías de la marca (variables definidas en la landing con next/font). */
+.font-titulo {
+  font-family: var(--font-spartan), var(--font-inter), sans-serif;
+}
+.font-manuscrita {
+  font-family: var(--font-caveat), cursive;
 }
 
 /* Palabras flotantes del fondo de la portada. */
@@ -109,6 +130,46 @@ details.faq[open] > p {
 details.faq > summary::-webkit-details-marker {
   display: none;
 }
+details.faq .flecha {
+  transition: transform 0.25s ease;
+}
+details.faq[open] .flecha {
+  transform: rotate(180deg);
+}
+
+/* Línea de progreso "Lo que vas logrando": se rellena y enciende cada hito. */
+@keyframes llenar-ancho {
+  0% { width: 0; }
+  70%, 100% { width: 100%; }
+}
+@keyframes llenar-alto {
+  0% { height: 0; }
+  70%, 100% { height: 100%; }
+}
+@keyframes hito-2 {
+  0%, 34% { background: #fff; color: #9a99aa; border-color: #d6d2c4; }
+  35%, 100% { background: #6c242c; color: #fff; border-color: #6c242c; }
+}
+@keyframes hito-3 {
+  0%, 69% { background: #fff; color: #9a99aa; border-color: #d6d2c4; }
+  70%, 100% { background: #6c242c; color: #fff; border-color: #6c242c; }
+}
+.linea-ancho { animation: llenar-ancho 6s ease-in-out infinite; }
+.linea-alto { animation: llenar-alto 6s ease-in-out infinite; }
+.hito-2 { animation: hito-2 6s linear infinite; }
+.hito-3 { animation: hito-3 6s linear infinite; }
+
+/* Carrusel de testimonios: avanza solo en bucle; se detiene al pasar el ratón. */
+@keyframes desplazar {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.carrusel {
+  animation: desplazar 70s linear infinite;
+}
+.carrusel:hover {
+  animation-play-state: paused;
+}
 
 /* Secciones con ancla: que la cabecera fija no tape el título. */
 section[id] {
@@ -122,8 +183,16 @@ section[id] {
   .btn-anim,
   .flota,
   .flota-2,
-  details.faq[open] > p {
+  details.faq[open] > p,
+  .linea-ancho,
+  .linea-alto,
+  .hito-2,
+  .hito-3 {
     animation: none;
     transition: none;
   }
+  .linea-ancho { width: 100%; }
+  .linea-alto { height: 100%; }
+  .carrusel { animation: none; }
+  .carrusel-marco { overflow-x: auto; }
 }

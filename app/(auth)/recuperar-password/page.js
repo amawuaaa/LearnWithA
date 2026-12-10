@@ -52,7 +52,7 @@ function FormularioRecuperar() {
   return (
     <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
       <p className="mb-2 text-lg font-semibold tracking-tight text-slate-900">
-        Learn<span className="text-accent">WithA</span>
+        Out<span className="text-accent"> Loud</span>
       </p>
       <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
         Recuperar contraseña

@@ -74,15 +74,15 @@ export default function Sidebar({ perfil, mensajesNoLeidos = 0 }) {
     noLeidosRef.current = noLeidos;
   }, [noLeidos]);
 
-  // Refleja los no leídos en el título de la pestaña: "(3) LearnWithA".
+  // Refleja los no leídos en el título de la pestaña: "(3) Out Loud".
   useEffect(() => {
     document.title =
       noLeidos > 0
-        ? `(${noLeidos > 99 ? "99+" : noLeidos}) LearnWithA`
-        : "LearnWithA";
+        ? `(${noLeidos > 99 ? "99+" : noLeidos}) Out Loud`
+        : "Out Loud";
 
     return () => {
-      document.title = "LearnWithA";
+      document.title = "Out Loud";
     };
   }, [noLeidos]);
 
@@ -150,7 +150,7 @@ export default function Sidebar({ perfil, mensajesNoLeidos = 0 }) {
     <>
       <div className="border-b border-slate-200 px-5 py-6">
         <p className="text-xl font-semibold tracking-tight text-slate-900">
-          Learn<span className="text-accent">WithA</span>
+          Out<span className="text-accent"> Loud</span>
         </p>
       </div>
 
@@ -232,7 +232,7 @@ export default function Sidebar({ perfil, mensajesNoLeidos = 0 }) {
     <>
       <header className="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:hidden">
         <p className="font-semibold text-slate-900">
-          Learn<span className="text-accent">WithA</span>
+          Out<span className="text-accent"> Loud</span>
         </p>
         <button
           className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
