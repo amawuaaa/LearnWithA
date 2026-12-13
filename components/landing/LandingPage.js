@@ -4,7 +4,8 @@ import Link from "next/link";
 import { enlaceWhatsApp } from "@/lib/contacto";
 
 /*
- * Landing pública de Out Loud (ruta "/").
+ * Landing pública de Out Loud (ruta "/"). La protagonista es la academia y su
+ * programa propio; Andrea aparece como fundadora y directora académica.
  * Paleta de marca: azul marino (acciones en zonas claras), azul noche
  * (fondos oscuros), vino (acentos), crema (acciones en zonas oscuras y
  * fondos suaves) y grises cálidos. Tokens en app/globals.css (`ol-*`).
@@ -32,6 +33,7 @@ export const SEDE = {
   region: "Carabobo",
   pais: "Venezuela",
   mapa: "https://www.google.com/maps/search/?api=1&query=C.C.+Plaza+Esmeralda%2C+San+Diego%2C+Carabobo",
+  horario: "12:00 p. m. a 8:00 p. m.",
 };
 
 const PALABRAS_FONDO = [
@@ -43,6 +45,95 @@ const PALABRAS_FONDO = [
   { t: "Enchantée", x: 80, y: 58, s: 40, c: "#ffffff", o: 0.08 },
   { t: "How are you?", x: 4, y: 76, s: 32, c: "#fcf8d4", o: 0.1, f: "flota" },
   { t: "À bientôt", x: 84, y: 84, s: 30, c: "#ffffff", o: 0.1, f: "flota-2" },
+];
+
+const DATOS_ACADEMIA = [
+  { valor: "2019", texto: "Formando alumnos desde" },
+  { valor: "+60", texto: "Alumnos formados, presencial y online" },
+  { valor: "Método", texto: "Programa propio, práctico y progresivo" },
+];
+
+const CREDENCIALES = [
+  "Licenciada en Mercadeo",
+  "Especialización en Enseñanza del Inglés como Lengua Extranjera · Universidad de Carabobo (en curso)",
+  "TEFL Certified (certificación internacional en enseñanza del inglés)",
+];
+
+// Duración estimada del programa regular según la edad (datos de la academia).
+const DURACION = [
+  {
+    edad: "Adultos",
+    horas: "700–820 h",
+    b2: { desde: 21, hasta: 25, texto: "~2 años" },
+    c1: { desde: 30, hasta: 35, texto: "~2,5 a 3 años" },
+  },
+  {
+    edad: "Adolescentes",
+    horas: "750–870 h",
+    b2: { desde: 29, hasta: 33, texto: "~2,5 años" },
+    c1: { desde: 40, hasta: 45, texto: "~3,5 años" },
+  },
+  {
+    edad: "Niños",
+    horas: "800–940 h",
+    b2: { desde: 36, hasta: 44, texto: "~3 a 3,5 años" },
+    c1: { desde: 50, hasta: 60, texto: "~4 a 5 años" },
+  },
+];
+
+const PROGRAMAS = [
+  {
+    nombre: "Business English",
+    para: "Para profesionales · Desde A2 / B1",
+    lema: "Comunícate con seguridad y soltura en el mundo profesional.",
+    fondo: "bg-ol-noche",
+    formato: [
+      ["3 meses", "ampliable a 6 (fase avanzada)"],
+      ["2 días por semana", "sesiones de 1 h 30 min"],
+    ],
+    incluye: [
+      "Diagnóstico inicial según tus metas laborales",
+      "Vocabulario corporativo, atención al cliente y proyectos",
+      "Correos, reportes, resúmenes y propuestas",
+      "Reuniones, presentaciones, elevator pitch, entrevistas y llamadas",
+      "Negociación y trato con clientes y equipos internacionales",
+      "Distintos acentos y casos prácticos reales",
+    ],
+    extra: {
+      titulo: "Fase avanzada (hasta 6 meses):",
+      texto:
+        "liderazgo, presentaciones de alto impacto, discusiones estratégicas y fluidez ejecutiva.",
+    },
+    precios: [
+      ["Grupal (máx. 8)", "$70"],
+      ["Personalizado (1 a 1)", "$90"],
+    ],
+    periodo: "/ mes",
+    cta: "Quiero Business English",
+  },
+  {
+    nombre: "Preparación TOEFL iBT",
+    para: "Para estudiar o trabajar fuera · Desde B1+ / B2",
+    lema: "Alcanza el puntaje que necesitas para estudiar o trabajar en el exterior.",
+    fondo: "bg-ol-vino",
+    formato: [
+      ["6 semanas", "12 sesiones intensivas"],
+      ["2 días por semana", "sesiones de 1 h 30 min"],
+    ],
+    incluye: [
+      "Diagnóstico detallado por habilidad",
+      "Estrategias y manejo del tiempo: Reading, Listening, Speaking y Writing",
+      "Simulacros cronometrados tipo examen real",
+      "Feedback personalizado de tus ensayos y respuestas orales",
+      "Material especializado y acceso completo a la plataforma Out Loud",
+    ],
+    precios: [
+      ["Grupal (máx. 8)", "$120"],
+      ["Personalizado (1 a 1)", "$180"],
+    ],
+    periodo: "programa",
+    cta: "Quiero preparar el TOEFL",
+  },
 ];
 
 const RESENAS_PORTADA = [
@@ -92,7 +183,7 @@ const PROBLEMAS = [
 const PILARES = [
   {
     titulo: "Comunicación real",
-    texto: "Hablas desde el primer día sobre temas que te importan, y te corrijo en el momento.",
+    texto: "Hablas desde el primer día sobre temas que te importan, y te corregimos en el momento.",
     puntos: [
       "Conversaciones sobre hobbies, noticias y tu día a día",
       "Role-plays de situaciones reales: comprar, pedir indicaciones, entrevistas",
@@ -112,7 +203,7 @@ const PILARES = [
   {
     titulo: "Práctica y seguimiento",
     texto:
-      "Con la plataforma Out Loud sigues practicando a tu ritmo, y yo ajusto cada clase según tu progreso.",
+      "Con la plataforma Out Loud sigues practicando a tu ritmo, y ajustamos cada clase según tu progreso.",
     puntos: [
       "Tests, vocabulario y juegos de memoria en la plataforma",
       "Evaluación continua para reforzar lo que más te cuesta",
@@ -122,7 +213,7 @@ const PILARES = [
 ];
 
 const EDADES = [
-  { titulo: "Niños", texto: "Juegos, canciones, historias y manualidades.", borde: "border-ol-navy" },
+  { titulo: "Niños", texto: "Juegos, canciones e historias.", borde: "border-ol-navy" },
   {
     titulo: "Adolescentes",
     texto: "Temas de su interés, tecnología y proyectos en grupo.",
@@ -151,27 +242,17 @@ const LOGROS = [
 const OPCIONES_CLASES = [
   {
     titulo: "Grupales presenciales",
-    texto: "Grupos de máximo 6 alumnos: aprendes con otros sin perder la atención personal.",
-  },
-  {
-    titulo: "Personalizadas presenciales",
-    texto: "Tú y tu profesora, a tu ritmo y con tus objetivos, en nuestra sede de San Diego.",
-  },
-  {
-    titulo: "Personalizadas online",
-    texto: "Lo mismo que las presenciales, por videollamada y desde cualquier lugar.",
+    texto:
+      "Grupos reducidos de máximo 8 alumnos: practicas conversación real sin perder la atención personalizada.",
   },
 ];
 
 const PASOS = [
+  { titulo: "Escríbenos", texto: "Cuéntanos qué idioma quieres aprender y qué te gustaría lograr." },
+  { titulo: "Diagnóstico inicial", texto: "Conversamos y vemos tu punto de partida, sin presión." },
   {
-    titulo: "Escríbeme",
-    texto: "Cuéntame qué idioma quieres aprender y qué te gustaría lograr. Te respondo yo.",
-  },
-  { titulo: "Nos conocemos", texto: "Conversamos un rato y vemos tu nivel, sin presión ni exámenes." },
-  {
-    titulo: "Elegimos tu plan juntos",
-    texto: "Grupal o personalizado, online o en la sede: lo que mejor se adapte a ti.",
+    titulo: "Elegimos tu programa",
+    texto: "Regular o especializado, grupal o 1 a 1, online o en la sede.",
   },
   {
     titulo: "¡Empiezas a hablar!",
@@ -224,7 +305,7 @@ const FUNCIONES_PLATAFORMA = [
   },
   {
     titulo: "Mensajes",
-    texto: "Chat directo con tu profesora para resolver dudas.",
+    texto: "Chat directo con tu profesor para resolver dudas.",
     icono: <path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z" />,
   },
   {
@@ -308,47 +389,47 @@ const TESTIMONIOS = [
 
 export const PREGUNTAS_FRECUENTES = [
   {
-    pregunta: "¿Desde qué edad pueden empezar?",
+    pregunta: "¿Qué idiomas y niveles ofrecen?",
     respuesta:
-      "Hay clases para niños (menores de 14 años), adolescentes y adultos, en grupo o personalizadas.",
+      "Hoy ofrecemos inglés de A1 a C1 y francés de A1 a B2, además de los programas especializados de Business English y preparación TOEFL iBT.",
   },
   {
-    pregunta: "¿Qué niveles enseñas?",
-    respuesta:
-      "Inglés de A1 a C1 y francés de A1 a B2. Si ya tienes B2 o más, las clases de conversación te ayudan a ganar fluidez.",
+    pregunta: "¿Desde qué edad se puede empezar?",
+    respuesta: "Desde los 5 años. Hay grupos para niños, adolescentes y adultos.",
   },
   {
     pregunta: "¿Cuánto tiempo se tarda en aprender?",
     respuesta:
-      "Depende de cada persona. Como referencia, llegar de A1 a B2 lleva unos 2 años a un adulto, unos 2 años y medio a un adolescente y unos 3 años a un niño.",
+      "Depende de cada persona. Como referencia, llegar de A1 a B2 lleva de 21 a 25 meses a un adulto, de 29 a 33 a un adolescente y de 36 a 44 a un niño. Los programas especializados tienen una duración fija.",
+  },
+  {
+    pregunta: "¿Qué diferencia hay entre el programa regular y los especializados?",
+    respuesta:
+      "El regular te lleva a dominar el idioma nivel a nivel. Los especializados son intensivos y apuntan a una meta concreta: comunicarte en el trabajo (Business English) o aprobar el TOEFL iBT.",
   },
   {
     pregunta: "¿Dónde son las clases presenciales?",
-    respuesta: `En nuestra sede del ${SEDE.nombre}, en ${SEDE.localidad}, ${SEDE.region}. Las clases personalizadas también pueden ser online.`,
+    respuesta: `En nuestra sede del ${SEDE.nombre}, en ${SEDE.localidad}, ${SEDE.region}. Los programas especializados también pueden hacerse online.`,
+  },
+  {
+    pregunta: "¿En qué horario son las clases?",
+    respuesta: `Los horarios de las clases se acuerdan con tu profesor según tu disponibilidad. Nuestro horario de atención es de ${SEDE.horario}.`,
+  },
+  {
+    pregunta: "¿Los materiales tienen un costo adicional?",
+    respuesta: "No. Los materiales del curso están cubiertos por la academia.",
   },
 ];
 
-const PLANES = [
-  {
-    nombre: "Clases grupales",
-    resumen: "Presenciales, grupos de máximo 6 alumnos.",
-    precios: [
-      ["1 día por semana", "$35"],
-      ["2 días por semana", "$50"],
-    ],
-    cta: "Quiero clases grupales",
-  },
-  {
-    nombre: "Clases personalizadas",
-    resumen: "Solo tú y tu profesora, presencial u online.",
-    precios: [
-      ["1 día por semana", "$50"],
-      ["2 días por semana", "$70"],
-    ],
-    cta: "Quiero clases personalizadas",
-    destacado: true,
-  },
-];
+const PLAN_REGULAR = {
+  nombre: "Clases grupales",
+  resumen: "Presenciales, grupos reducidos de máximo 8 alumnos.",
+  precios: [
+    ["1 día por semana", "$35"],
+    ["2 días por semana", "$50"],
+  ],
+  cta: "Quiero empezar",
+};
 
 /* ---------- Piezas reutilizables ---------- */
 
@@ -400,6 +481,15 @@ function IconoPin({ size = 18 }) {
     <Icono size={size}>
       <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
       <circle cx="12" cy="10" r="2.5" />
+    </Icono>
+  );
+}
+
+function IconoReloj({ size = 18 }) {
+  return (
+    <Icono size={size}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
     </Icono>
   );
 }
@@ -457,9 +547,9 @@ export default function LandingPage() {
             className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[15px] font-medium"
           >
             {[
-              ["#sobre-mi", "Sobre mí"],
+              ["#academia", "Out Loud"],
               ["#metodo", "Método"],
-              ["#clases", "Clases"],
+              ["#programas", "Programas"],
               ["#sede", "Sede"],
               ["#precios", "Precios"],
               ["#faq", "Preguntas"],
@@ -479,7 +569,7 @@ export default function LandingPage() {
               href={WHATSAPP}
               className="btn-anim hidden rounded-xl bg-ol-navy px-4 py-3 font-semibold text-white sm:inline-block"
             >
-              Escríbeme por WhatsApp
+              Escríbenos por WhatsApp
             </a>
           </nav>
         </div>
@@ -514,16 +604,17 @@ export default function LandingPage() {
 
           <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 pb-20 pt-20 text-center sm:pb-24 sm:pt-24">
             <p className="font-titulo mb-5 rounded-full bg-ol-vino px-4 py-2 text-[17px] font-bold text-ol-crema">
-              Tu voz en otro idioma
+              Academia de idiomas · Presencial y online
             </p>
             <h1 className="font-titulo mb-5 text-4xl font-extrabold leading-[1.02] text-white sm:text-[62px]">
-              Domina el inglés y el francés con clases a tu medida y tu propia{" "}
-              <span className="text-ol-crema">plataforma de práctica</span>
+              El programa de idiomas que te hace{" "}
+              <span className="text-ol-crema">hablar con seguridad</span> desde el primer día
             </h1>
             <p className="mb-8 max-w-2xl text-lg leading-relaxed text-ol-suave sm:text-[19px]">
-              Da igual tu edad o tu nivel: aprende a comunicarte con seguridad, en clases
-              personalizadas o en grupos de máximo 6, online o presenciales. Y con la
-              plataforma Out Loud sigues avanzando a tu ritmo.
+              En Out Loud no compras clases sueltas: sigues un programa propio, práctico y
+              progresivo que te lleva paso a paso a comunicarte de verdad. Da igual tu edad o tu
+              nivel, en nuestra sede de San Diego u online, y con la plataforma Out Loud para
+              seguir avanzando.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a
@@ -533,10 +624,10 @@ export default function LandingPage() {
                 Reserva tu primera clase
               </a>
               <a
-                href="#precios"
+                href="#programas"
                 className="btn-anim rounded-xl border-[1.5px] border-white/60 px-6 py-4 font-semibold text-white"
               >
-                Ver planes y precios
+                Conoce los programas
               </a>
             </div>
             <a
@@ -546,7 +637,7 @@ export default function LandingPage() {
               <IconoPin />
               Sede presencial en San Diego, Carabobo
             </a>
-            <p className="mb-4 mt-8 font-bold text-ol-crema">Más de 60 alumnos desde 2019</p>
+            <p className="mb-4 mt-8 font-bold text-ol-crema">Más de 60 alumnos formados desde 2019</p>
             <div className="grid w-full gap-3.5 text-left sm:grid-cols-3">
               {RESENAS_PORTADA.map((r) => (
                 <figure
@@ -566,54 +657,72 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SOBRE MÍ */}
-        <section id="sobre-mi">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-6 py-24">
-            <div className="min-w-0 flex-[1_1_300px] pb-5 pr-5">
-              <Image
-                src="/andrea-molina.jpg"
-                alt="Andrea Molina, profesora de inglés y francés de Out Loud"
-                width={900}
-                height={1350}
-                sizes="(min-width: 1024px) 420px, 100vw"
-                className="aspect-[3/4] w-full rounded-3xl object-cover object-[center_22%] shadow-[18px_18px_0_#fcf8d4]"
-              />
-            </div>
-            <div className="min-w-0 flex-[1.4_1_460px]">
-              <Etiqueta>Tu profesora</Etiqueta>
+        {/* OUT LOUD (LA ACADEMIA) */}
+        <section id="academia">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-start gap-12 px-6 py-24">
+            <div className="min-w-0 flex-[1.3_1_480px]">
+              <Etiqueta>Out Loud</Etiqueta>
               <h2 className="font-titulo mb-5 text-4xl font-extrabold leading-[1.08] text-ol-navy sm:text-[44px]">
-                Hey hey! Soy Andrea y seré tu profe de idiomas
+                Una academia diseñada para que hables con seguridad desde el primer día
               </h2>
               <div className="flex flex-col gap-3.5 text-lg leading-relaxed text-ol-texto-2">
                 <p>
-                  Desde pequeña aprendo inglés y francés, y en mis clases te comparto todo lo
-                  que he aprendido. Empecé a enseñar en septiembre de 2019, en la sala de mi
-                  casa, con un pequeño grupo de niñas. Desde entonces lo disfruto cada vez más.
+                  Out Loud nació en septiembre de 2019 en la sala de una casa, con una misión
+                  clara: transformar la forma en que aprendemos idiomas. Hoy, desde nuestra sede
+                  en el {SEDE.nombre} ({SEDE.localidad}, {SEDE.region}) y nuestra plataforma
+                  digital, acompañamos a niños, adolescentes y adultos a dominar idiomas con un
+                  método propio y práctico.
                 </p>
                 <p>
-                  Mi método es dinámico, creativo y estructurado. Creo que aprender un idioma
-                  no debe ser sinónimo de estrés ni de memorizar para un examen, sino de
-                  herramientas reales para desenvolverte con seguridad.
+                  Creemos que aprender un idioma no se trata de memorizar reglas para un examen,
+                  sino de ganar herramientas reales para comunicarte.
                 </p>
               </div>
-              <ul className="mt-5 flex flex-wrap gap-2.5 text-sm font-semibold text-ol-navy">
-                {[
-                  "C2 en inglés y francés",
-                  "Diplomado en Enseñanza del Inglés · UC (en curso)",
-                  "Más de 60 alumnos desde 2019",
-                ].map((x) => (
-                  <li key={x} className="rounded-full bg-ol-crema px-3.5 py-2">
-                    {x}
+              <dl className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+                {DATOS_ACADEMIA.map((d) => (
+                  <div key={d.valor} className="rounded-2xl bg-ol-crema px-5 py-4">
+                    <dt className="font-titulo text-[34px] font-extrabold leading-none text-ol-navy">
+                      {d.valor}
+                    </dt>
+                    <dd className="mt-1.5 text-sm text-ol-texto-2">{d.texto}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <aside className="min-w-0 flex-[1_1_340px] rounded-3xl bg-ol-gris p-7 shadow-[0_10px_30px_rgba(36,38,63,0.07)]">
+              <div className="mb-4 flex items-center gap-4">
+                <Image
+                  src="/andrea-molina.jpg"
+                  alt="Andrea Molina, fundadora y directora académica de Out Loud"
+                  width={192}
+                  height={192}
+                  className="h-24 w-24 shrink-0 rounded-full border-4 border-white object-cover object-[center_18%] shadow-[0_6px_18px_rgba(36,38,63,0.15)]"
+                />
+                <div>
+                  <div className="font-titulo text-2xl font-extrabold leading-tight text-ol-navy">
+                    Andrea Molina
+                  </div>
+                  <div className="mt-1 text-sm font-bold text-ol-vino">
+                    Fundadora y directora académica
+                  </div>
+                </div>
+              </div>
+              <p className="mb-4 text-[15px] leading-relaxed text-ol-texto-2">
+                Lidera la metodología de Out Loud y la selección del equipo docente, para que cada
+                clase mantenga la calidad, la calidez y el dinamismo que nos caracterizan.
+              </p>
+              <ul className="flex flex-col gap-2.5 text-sm leading-normal text-ol-texto">
+                {CREDENCIALES.map((c) => (
+                  <li key={c} className="flex gap-2.5">
+                    <span aria-hidden="true" className="font-extrabold text-ol-vino">
+                      ✓
+                    </span>
+                    {c}
                   </li>
                 ))}
               </ul>
-              <a
-                href={WHATSAPP}
-                className="btn-anim mt-7 inline-block rounded-xl bg-ol-navy px-6 py-4 font-semibold text-white"
-              >
-                Escríbeme y empezamos
-              </a>
-            </div>
+            </aside>
           </div>
         </section>
 
@@ -700,6 +809,74 @@ export default function LandingPage() {
                 ))}
               </div>
 
+
+              <div className="mt-9 rounded-2xl border-2 border-ol-navy bg-white p-6 sm:p-7">
+                <Etiqueta>Duración estimada del programa</Etiqueta>
+                <h4 className="font-titulo mb-1.5 text-2xl font-extrabold text-ol-navy">
+                  Cada edad aprende a su propio ritmo
+                </h4>
+                <p className="mb-4 text-[15px] leading-relaxed text-ol-texto-2">
+                  Por eso el programa tiene una duración distinta para niños, adolescentes y
+                  adultos.
+                </p>
+                <div className="mb-1.5 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-2.5 w-5 rounded-full bg-ol-navy" />
+                    <b>Fluidez funcional</b> (A1 → B2)
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-2.5 w-5 rounded-full bg-ol-vino" />
+                    <b>Dominio profesional</b> (A1 → C1)
+                  </span>
+                </div>
+                {DURACION.map((d) => (
+                  <div
+                    key={d.edad}
+                    className="grid gap-3 border-t border-ol-borde py-4 md:grid-cols-[150px_minmax(0,1fr)] md:items-center md:gap-5"
+                  >
+                    <div>
+                      <div className="font-titulo text-[22px] font-extrabold text-ol-vino">{d.edad}</div>
+                      <div className="text-[13px] text-ol-texto-2">{d.horas} en total</div>
+                    </div>
+                    <div className="flex flex-col gap-2.5">
+                      {[
+                        { tramo: d.b2, color: "bg-ol-navy", tenue: "bg-ol-navy/20" },
+                        { tramo: d.c1, color: "bg-ol-vino", tenue: "bg-ol-vino/20" },
+                      ].map(({ tramo, color, tenue }) => (
+                        <div
+                          key={tramo.texto}
+                          className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_190px] sm:items-center sm:gap-3.5"
+                        >
+                          <div className="relative h-3.5 rounded-full bg-ol-gris">
+                            <div
+                              className={`absolute inset-y-0 left-0 rounded-l-full ${tenue}`}
+                              style={{ width: `${(tramo.desde / 60) * 100}%` }}
+                            />
+                            <div
+                              className={`absolute inset-y-0 rounded-full ${color}`}
+                              style={{
+                                left: `${(tramo.desde / 60) * 100}%`,
+                                width: `${((tramo.hasta - tramo.desde) / 60) * 100}%`,
+                              }}
+                            />
+                          </div>
+                          <div className="text-sm">
+                            <b>
+                              {tramo.desde}–{tramo.hasta} meses
+                            </b>{" "}
+                            <span className="text-ol-texto-2">({tramo.texto})</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <p className="mt-3 text-[13px] leading-normal text-ol-texto-2">
+                  Escala de 0 a 5 años. La duración final depende del avance de cada persona. El
+                  nivel C1 aplica a inglés; en francés el programa llega hasta B2.
+                </p>
+              </div>
+
               <h3 className="font-titulo mb-2 mt-10 text-center text-[26px] font-extrabold text-ol-navy">
                 Lo que vas logrando, según tu nivel
               </h3>
@@ -747,14 +924,14 @@ export default function LandingPage() {
         {/* CLASES */}
         <section id="clases">
           <div className="mx-auto max-w-6xl px-6 py-24">
-            <Etiqueta centrada>Opciones de clases</Etiqueta>
+            <Etiqueta centrada>Programa regular</Etiqueta>
             <Titulo centrado className="mb-3.5">
-              Elige cómo quieres aprender
+              Aprende un idioma de principio a fin
             </Titulo>
             <p className="mb-10 text-center text-[17px] text-ol-texto-2">
-              Inglés de A1 a C1 · Francés de A1 a B2 · Niños, adolescentes y adultos
+              Hoy: inglés de A1 a C1 y francés de A1 a B2 · Para niños, adolescentes y adultos
             </p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
               {OPCIONES_CLASES.map((c) => (
                 <div
                   key={c.titulo}
@@ -780,6 +957,79 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* PROGRAMAS ESPECIALIZADOS */}
+        <section id="programas" className="bg-ol-gris">
+          <div className="mx-auto max-w-6xl px-6 py-24">
+            <Etiqueta centrada>Programas especializados</Etiqueta>
+            <Titulo centrado className="mb-3.5">
+              Para metas concretas: tu trabajo o tu examen
+            </Titulo>
+            <p className="mx-auto mb-11 max-w-2xl text-center text-[17px] text-ol-texto-2">
+              Programas intensivos, con objetivos, duración y resultados claros. Presenciales en
+              San Diego u online.
+            </p>
+            <div className="grid items-stretch gap-6 lg:grid-cols-2">
+              {PROGRAMAS.map((p) => (
+                <article
+                  key={p.nombre}
+                  className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_14px_40px_rgba(36,38,63,0.09)]"
+                >
+                  <div className={`px-8 py-7 text-white ${p.fondo}`}>
+                    <div className="text-[13px] font-bold uppercase tracking-[0.08em] text-ol-crema">
+                      {p.para}
+                    </div>
+                    <h3 className="font-titulo mb-2 mt-2 text-[32px] font-extrabold leading-none">
+                      {p.nombre}
+                    </h3>
+                    <p className="leading-relaxed text-white/80">{p.lema}</p>
+                  </div>
+                  <div className="flex flex-grow flex-col gap-4 px-8 py-6">
+                    <div className="grid grid-cols-2 gap-2.5 text-sm">
+                      {p.formato.map(([dato, detalle]) => (
+                        <div key={dato} className="rounded-xl bg-ol-crema px-3.5 py-3">
+                          <b className="text-ol-navy">{dato}</b>
+                          <br />
+                          <span className="text-ol-texto-2">{detalle}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <ul className="flex flex-col gap-2 text-[15px] leading-normal">
+                      {p.incluye.map((x) => (
+                        <li key={x} className="flex gap-2.5">
+                          <span aria-hidden="true" className="font-extrabold text-ol-vino">
+                            ✓
+                          </span>
+                          {x}
+                        </li>
+                      ))}
+                    </ul>
+                    {p.extra && (
+                      <p className="text-sm leading-normal text-ol-texto-2">
+                        <b className="text-ol-navy">{p.extra.titulo}</b> {p.extra.texto}
+                      </p>
+                    )}
+                    <div className="mt-auto grid grid-cols-2 gap-3 border-t border-ol-borde pt-4">
+                      {p.precios.map(([modalidad, precio]) => (
+                        <div key={modalidad}>
+                          <div className="text-[13px] text-ol-texto-2">{modalidad}</div>
+                          <b className="text-[28px] text-ol-navy">{precio}</b>{" "}
+                          <span className="text-ol-texto-2">{p.periodo}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <a
+                      href={WHATSAPP}
+                      className="btn-anim rounded-xl bg-ol-navy px-4 py-3.5 text-center font-semibold text-white"
+                    >
+                      {p.cta}
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* SEDE */}
         <section id="sede" className="bg-ol-noche text-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-7 px-6 py-16">
@@ -792,7 +1042,11 @@ export default function LandingPage() {
                 <h2 className="font-titulo mb-2 text-4xl font-extrabold leading-[1.1]">{SEDE.nombre}</h2>
                 <p className="text-[17px] leading-relaxed text-ol-suave">
                   {SEDE.localidad}, {SEDE.region}, {SEDE.pais}. Aquí damos las clases
-                  presenciales, grupales y personalizadas.
+                  presenciales de la academia.
+                </p>
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-ol-crema/10 px-3.5 py-2 text-[15px] font-semibold text-ol-crema">
+                  <IconoReloj />
+                  Horario de atención: {SEDE.horario}
                 </p>
               </div>
             </div>
@@ -906,10 +1160,10 @@ export default function LandingPage() {
         <section className="bg-[linear-gradient(180deg,#6c242c_0%,#4a161c_100%)]">
           <div className="mx-auto max-w-6xl px-6 py-24">
             <Titulo centrado claro className="mb-2.5">
-              Testimonios que me recuerdan por qué lo hago
+              Testimonios que nos recuerdan por qué lo hacemos
             </Titulo>
             <p className="mb-9 text-center text-ol-crema">
-              Palabras de mis alumnos, en el idioma que aprenden.
+              Palabras de nuestros alumnos, en el idioma que aprenden.
             </p>
             <div className="carrusel-marco -mx-6 overflow-hidden px-6">
               <div className="carrusel flex w-max gap-[18px] pb-4 pt-1">
@@ -964,62 +1218,42 @@ export default function LandingPage() {
         {/* PRECIOS */}
         <section id="precios" className="bg-ol-crema">
           <div className="mx-auto max-w-5xl px-6 py-24">
-            <Etiqueta centrada>Precios para nuevos ingresos</Etiqueta>
+            <Etiqueta centrada>Precios del programa regular · Nuevos ingresos</Etiqueta>
             <Titulo centrado className="mb-3">
               Un plan para cada ritmo
             </Titulo>
             <p className="mb-10 text-center text-ol-texto-2">
-              El mismo precio para niños, adolescentes y adultos. Mensualidad en USD.
+              El mismo precio para niños, adolescentes y adultos. Mensualidad en USD.{" "}
+              <b className="text-ol-navy">Materiales incluidos.</b>
             </p>
-            <div className="grid gap-6 md:grid-cols-2">
-              {PLANES.map((plan) => (
+            <div className="mx-auto flex max-w-lg flex-col gap-3.5 rounded-3xl border-t-[6px] border-ol-navy bg-white p-8 shadow-[0_10px_30px_rgba(36,38,63,0.08)]">
+              <h3 className="font-titulo text-[26px] font-extrabold text-ol-navy">{PLAN_REGULAR.nombre}</h3>
+              <p className="text-[15px] text-ol-texto-2">{PLAN_REGULAR.resumen}</p>
+              {PLAN_REGULAR.precios.map(([frecuencia, precio]) => (
                 <div
-                  key={plan.nombre}
-                  className={`flex flex-col gap-3.5 rounded-3xl p-8 ${
-                    plan.destacado
-                      ? "bg-ol-noche text-white shadow-[0_20px_50px_rgba(26,28,74,0.35)]"
-                      : "bg-white shadow-[0_10px_30px_rgba(36,38,63,0.08)]"
-                  }`}
+                  key={frecuencia}
+                  className="flex items-baseline justify-between border-t border-ol-borde pt-3.5"
                 >
-                  <h3
-                    className={`font-titulo text-[26px] font-extrabold ${
-                      plan.destacado ? "text-ol-crema" : "text-ol-navy"
-                    }`}
-                  >
-                    {plan.nombre}
-                  </h3>
-                  <p className={`text-[15px] ${plan.destacado ? "text-ol-suave" : "text-ol-texto-2"}`}>
-                    {plan.resumen}
-                  </p>
-                  {plan.precios.map(([frecuencia, precio]) => (
-                    <div
-                      key={frecuencia}
-                      className={`flex items-baseline justify-between border-t pt-3.5 ${
-                        plan.destacado ? "border-white/15" : "border-ol-borde"
-                      }`}
-                    >
-                      <span>{frecuencia}</span>
-                      <span>
-                        <b className={`text-[34px] ${plan.destacado ? "text-white" : "text-ol-navy"}`}>
-                          {precio}
-                        </b>{" "}
-                        <span className={plan.destacado ? "text-ol-suave" : "text-ol-texto-2"}>/ mes</span>
-                      </span>
-                    </div>
-                  ))}
-                  <a
-                    href={WHATSAPP}
-                    className={`btn-anim mt-2 rounded-xl px-4 py-3.5 text-center font-semibold ${
-                      plan.destacado
-                        ? "bg-ol-crema text-ol-noche"
-                        : "border-[1.5px] border-ol-navy text-ol-navy"
-                    }`}
-                  >
-                    {plan.cta}
-                  </a>
+                  <span>{frecuencia}</span>
+                  <span>
+                    <b className="text-[34px] text-ol-navy">{precio}</b>{" "}
+                    <span className="text-ol-texto-2">/ mes</span>
+                  </span>
                 </div>
               ))}
+              <a
+                href={WHATSAPP}
+                className="btn-anim mt-2 rounded-xl bg-ol-navy px-4 py-3.5 text-center font-semibold text-white"
+              >
+                {PLAN_REGULAR.cta}
+              </a>
             </div>
+            <p className="mt-6 text-center text-[15px] text-ol-texto-2">
+              ¿Buscas Business English o TOEFL?{" "}
+              <a href="#programas" className="font-semibold text-ol-navy underline underline-offset-4">
+                Mira los programas especializados
+              </a>
+            </p>
           </div>
         </section>
 
@@ -1030,15 +1264,20 @@ export default function LandingPage() {
               Tu nuevo idioma empieza con un solo mensaje
             </h2>
             <p className="max-w-xl text-lg leading-relaxed text-[#f3e6d8]">
-              Escríbeme, cuéntame tu objetivo y buscamos la clase que mejor se adapte a ti.
+              Escríbenos, cuéntanos tu objetivo y te recomendamos el programa que mejor se adapte a
+              ti.
             </p>
             <a
               href={WHATSAPP}
               className="btn-anim inline-flex items-center gap-2.5 rounded-2xl bg-ol-crema px-7 py-4 text-[17px] font-bold text-ol-navy"
             >
               <IconoWhatsApp />
-              Escríbeme por WhatsApp
+              Escríbenos por WhatsApp
             </a>
+            <p className="inline-flex items-center gap-2 text-[15px] text-[#f3e6d8]">
+              <IconoReloj />
+              Te atendemos de {SEDE.horario}
+            </p>
           </div>
         </section>
       </main>
@@ -1051,7 +1290,7 @@ export default function LandingPage() {
           </span>
           <span className="flex flex-wrap gap-x-4 gap-y-2">
             <span>
-              Sígueme como <b className="text-white">Learn with A</b>
+              Redes: <b className="text-white">Learn with A</b>
             </span>
             <Link href="/panel" className="text-white hover:underline">
               Acceso alumnos
@@ -1062,7 +1301,7 @@ export default function LandingPage() {
 
       <a
         href={WHATSAPP}
-        aria-label="Escríbeme por WhatsApp"
+        aria-label="Escríbenos por WhatsApp"
         className="btn-anim fixed bottom-6 right-6 z-40 flex h-15 w-15 items-center justify-center rounded-full bg-ol-navy text-white shadow-[0_10px_25px_rgba(15,23,42,0.3)]"
       >
         <IconoWhatsApp size={28} />

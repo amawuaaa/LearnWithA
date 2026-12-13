@@ -4,22 +4,23 @@ import { getPublicSiteUrl } from "@/lib/siteUrl";
 
 const siteUrl = getPublicSiteUrl();
 
-const TITULO = "Clases de inglés y francés en Carabobo y online | Out Loud";
+const TITULO = "Out Loud | Academia de idiomas en Carabobo y online";
 const DESCRIPCION =
-  "Out Loud: clases de inglés y francés para todas las edades, online o en San Diego, Carabobo. Grupos de máximo 6 o clases personalizadas.";
+  "Academia de idiomas en San Diego, Carabobo: inglés y francés desde los 5 años, Business English y preparación TOEFL iBT. Presencial y online.";
 
 export const metadata = {
   title: { absolute: TITULO },
   description: DESCRIPCION,
   alternates: { canonical: "/" },
   keywords: [
-    "clases de inglés",
-    "clases de francés",
-    "clases de inglés en San Diego Carabobo",
-    "clases de inglés en Carabobo",
+    "academia de idiomas",
     "academia de idiomas Carabobo",
-    "clases de inglés online",
-    "clases de inglés para niños",
+    "academia de idiomas San Diego",
+    "curso de inglés",
+    "curso de francés",
+    "Business English",
+    "preparación TOEFL iBT",
+    "inglés para niños",
   ],
   openGraph: {
     title: TITULO,
@@ -59,6 +60,19 @@ function datosEstructurados() {
     },
     founder: { "@type": "Person", name: "Andrea Molina" },
     knowsLanguage: ["es", "en", "fr"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Programas de Out Loud",
+      itemListElement: [
+        "Programa regular de inglés (A1 a C1)",
+        "Programa regular de francés (A1 a B2)",
+        "Business English",
+        "Preparación TOEFL iBT",
+      ].map((nombre) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Course", name: nombre, provider: { "@type": "Organization", name: "Out Loud" } },
+      })),
+    },
     ...(WHATSAPP_NUMERO ? { telephone: `+${WHATSAPP_NUMERO}` } : {}),
   };
 
