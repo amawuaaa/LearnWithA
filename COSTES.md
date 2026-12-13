@@ -1,7 +1,7 @@
 # Costes de hosting y mantenimiento — LearnWithA
 
-Estimación orientativa (julio 2026) para una app de clases particulares con
-pocos alumnos. Precios en EUR; pueden variar según región y promociones.
+Estimación orientativa (julio 2026) para una app de clases particulares.
+Precios en EUR; pueden variar según región y promociones.
 
 ## Qué consume dinero hoy
 
@@ -15,7 +15,42 @@ pocos alumnos. Precios en EUR; pueden variar según región y promociones.
 No hay Stripe ni pasarela de pago: las mensualidades se registran a mano, así
 que **no hay comisiones de cobro online**.
 
-## Escenarios mensuales
+## Capacidad de alumnos (aproximada)
+
+En LearnWithA el límite **no** suele ser el Auth de Supabase (hasta ~50 000
+usuarios activos/mes en Free). Lo que marca el techo es:
+
+1. **Uso real** (chat, anuncios, tests, vocabulario, fotos de perfil).
+2. **Cuota Free** (pausa tras 1 semana sin actividad, 500 MB de BD, 5 GB de
+   tráfico, sin backups).
+3. **Tu tiempo** como profesora (mensualidades, asignaciones, mensajes).
+
+| Escenario | Coste/mes | Alumnos cómodos | Tope orientativo | Cuándo cambiar |
+|-----------|-----------|-----------------|------------------|----------------|
+| **A — Arranque** | ~1–6 € | **5–15** | ~20–25 | Pausa Free, BD cerca de 500 MB, o quieres backups |
+| **B — Cómoda** | ~50–60 € | **15–40** | ~50–70 | Mucho chat/Realtime o varias clases a la vez |
+| **C — Crecimiento** | ~60–100 € | **40–100** | ~120–150 | Varias profesoras, mucho tráfico o IA intensiva |
+
+**Lectura rápida:** con una sola profesora, lo habitual es quedarse en
+**A** (menos de ~15 alumnos) o pasar a **B** cuando la clase crece o quieres
+tranquilidad (sin pausas ni miedo a quedarte sin backup).
+
+### Por qué esos números
+
+| Factor | Escenario A (Free) | Escenarios B/C (Pro) |
+|--------|--------------------|----------------------|
+| Auth (MAU) | Hasta decenas de miles (no es el cuello) | Igual / más margen |
+| Base de datos | 500 MB → suele bastar para **decenas** de alumnos con progreso/chat moderado | 8 GB incluidos → holgado |
+| Tráfico (egress) | 5 GB/mes → vigilar si hay muchos adjuntos/chat | 250 GB incluidos |
+| Realtime (chat) | ~200 conexiones punta | ~500 incluidas |
+| Pausa por inactividad | Sí (1 semana sin uso) | No |
+| Backups | No | Sí (Pro) |
+| Gemini | Lo usa **la profesora**, no escala 1:1 con alumnos | Sube si generas mucho contenido |
+
+Para una academia con **una sola cuenta admin**, el tope práctico suele ser
+antes de gestión (mensualidades, mensajes, asignaciones) que de infraestructura.
+
+## Escenarios mensuales (detalle)
 
 ### A — Arranque / pocos alumnos (recomendado al empezar)
 
@@ -27,8 +62,10 @@ que **no hay comisiones de cobro online**.
 | Dominio (anualizado) | ~1 € |
 | **Total** | **~1–6 €** |
 
-Límites a vigilar: cuota free de Supabase (DB, auth, storage) y límites de
-Vercel Hobby. La app ya limita la IA a **10 generaciones/hora** por admin.
+- **Alumnos cómodos:** 5–15  
+- **Tope orientativo:** ~20–25 si el uso es ligero (poco chat/adjuntos)  
+- Límites a vigilar: pausa Free, tamaño de BD y tráfico.  
+- La app limita la IA a **10 generaciones/hora** por admin.
 
 ### B — Producción cómoda (clase activa, backup y margen)
 
@@ -40,8 +77,9 @@ Vercel Hobby. La app ya limita la IA a **10 generaciones/hora** por admin.
 | Dominio | ~1 € |
 | **Total** | **~50–60 €** |
 
-Útil si quieres backups diarios, más almacenamiento, soporte y menos riesgo
-de pausas por límites del plan free.
+- **Alumnos cómodos:** 15–40  
+- **Tope orientativo:** ~50–70 con una profesora  
+- Útil si quieres backups, sin pausas y margen de tráfico/chat.
 
 ### C — Crecimiento (más alumnos + más IA)
 
@@ -53,8 +91,20 @@ de pausas por límites del plan free.
 | Dominio | ~1 € |
 | **Total** | **~60–100 €** |
 
-Si más adelante añades **cobro online (Stripe)**, suma ~1,5 % + 0,25 € por
-cobro en Europa (orientativo), aparte de tu cuota de clase.
+- **Alumnos cómodos:** 40–100  
+- **Tope orientativo:** ~120–150 antes de plantear más infraestructura o
+  otra cuenta/organización  
+- Si añades **cobro online (Stripe)**, suma ~1,5 % + 0,25 € por cobro en
+  Europa (orientativo), aparte de tu cuota de clase.
+
+## Ejemplo rápido
+
+| Situación | Escenario sugerido |
+|-----------|--------------------|
+| Empiezas con 8 alumnos particulares | **A** |
+| Llegas a ~20 y usáis chat a diario | **B** |
+| Varias franjas / ~60 alumnos activos | **C** |
+| Solo verano y la app se queda quieta | En **A** el proyecto Free puede **pausarse**; en **B/C** no |
 
 ## Mantenimiento (tiempo, no solo €)
 
@@ -82,6 +132,6 @@ puede llevar la profesora sin desarrollador, salvo cambios de producto.
 
 Revisa este presupuesto cuando:
 
-- Superéis ~50 alumnos activos, o
+- Pases de ~15 alumnos en Free o ~40 en Pro, o
 - El free tier de Supabase/Vercel avise de límites, o
 - La factura de Gemini suba de forma sostenida.
