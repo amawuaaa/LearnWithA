@@ -4,9 +4,9 @@ import { getPublicSiteUrl } from "@/lib/siteUrl";
 
 const siteUrl = getPublicSiteUrl();
 
-const TITULO = "Out Loud | Academia de idiomas en Carabobo y online";
+const TITULO = "Out Loud | Clases de inglés y francés en Carabobo y online";
 const DESCRIPCION =
-  "Academia de idiomas en San Diego, Carabobo: inglés y francés desde los 5 años, Business English y preparación TOEFL iBT. Presencial y online.";
+  "Clases de inglés y francés en San Diego, Carabobo, u online, en grupos de máximo 8: hablas desde la primera clase. También Business English y TOEFL iBT.";
 
 export const metadata = {
   title: { absolute: TITULO },
@@ -15,6 +15,9 @@ export const metadata = {
   keywords: [
     "academia de idiomas",
     "academia de idiomas Carabobo",
+    "clases de inglés Carabobo",
+    "clases de inglés online",
+    "clases de francés",
     "academia de idiomas San Diego",
     "curso de inglés",
     "curso de francés",
