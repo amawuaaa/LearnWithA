@@ -74,7 +74,8 @@ const NIVELES = ["A1", "A2", "B1", "B2", "C1"];
 const PROGRAMAS = [
   {
     nombre: "Business English",
-    promesa: "Habla inglés en el trabajo con la seguridad de un profesional.",
+    promesa:
+      "Un programa adaptado a los retos de tu área profesional para que te comuniques con seguridad, precisión y fluidez en el trabajo.",
     para: "Para recién graduados, profesionales con experiencia, líderes de organizaciones y empresas, y quienes trabajan o quieren trabajar en remoto con clientes del exterior.",
     nivel: "Nivel mínimo: A2 o B1",
     fondo: "bg-ol-noche",
