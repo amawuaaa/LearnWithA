@@ -1,5 +1,5 @@
 import LandingPage, { PREGUNTAS_FRECUENTES, SEDE } from "@/components/landing/LandingPage";
-import { WHATSAPP_NUMERO } from "@/lib/contacto";
+import { CORREO_CONTACTO, WHATSAPP_NUMERO } from "@/lib/contacto";
 import { getPublicSiteUrl } from "@/lib/siteUrl";
 
 const siteUrl = getPublicSiteUrl();
@@ -56,7 +56,7 @@ function datosEstructurados() {
     areaServed: ["San Diego, Carabobo", "Carabobo, Venezuela", "Online"],
     address: {
       "@type": "PostalAddress",
-      streetAddress: SEDE.nombre,
+      streetAddress: `${SEDE.nombre}, ${SEDE.direccion}`,
       addressLocality: SEDE.localidad,
       addressRegion: SEDE.region,
       addressCountry: "VE",
@@ -77,6 +77,7 @@ function datosEstructurados() {
       })),
     },
     ...(WHATSAPP_NUMERO ? { telephone: `+${WHATSAPP_NUMERO}` } : {}),
+    ...(CORREO_CONTACTO ? { email: CORREO_CONTACTO } : {}),
   };
 
   const faq = {

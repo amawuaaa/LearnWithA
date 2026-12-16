@@ -25,6 +25,7 @@
   --color-ol-vino-oscuro: #4a161c;
   --color-ol-crema: #fcf8d4;
   --color-ol-gris: #f4f3ef;
+  --color-ol-mantequilla: #fcf7e3;
   --color-ol-borde: #e8e5da;
   --color-ol-texto: #24263f;
   --color-ol-texto-2: #55566b;
@@ -254,4 +255,53 @@ section[id] {
   .duracion-relleno {
     animation: none !important;
   }
+}
+
+/* Botón "Contáctanos": menú desplegable con <details> (sin JavaScript). */
+.contacto {
+  position: relative;
+  display: inline-block;
+}
+.contacto > summary::-webkit-details-marker {
+  display: none;
+}
+.contacto .contacto-flecha {
+  transition: transform 0.2s ease;
+}
+.contacto[open] .contacto-flecha {
+  transform: rotate(180deg);
+}
+.contacto-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 40;
+  display: flex;
+  min-width: 220px;
+  flex-direction: column;
+  border-radius: 14px;
+  background: #fff;
+  padding: 8px;
+  text-align: left;
+  box-shadow: 0 16px 40px rgba(10, 12, 40, 0.22);
+  animation: abrir-respuesta 0.2s ease;
+}
+.contacto-centro .contacto-menu {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.contacto-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3070;
+}
+.contacto-menu a:hover,
+.contacto-menu a:focus-visible {
+  background: #fcf7e3;
 }
